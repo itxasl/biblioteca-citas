@@ -1,0 +1,106 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = 'Mis citas' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --border: #e5e2dd;
+      --text: #1a1a1a;
+      --muted: #6b6560;
+      --accent: #7c5cbf;
+      --accent-light: #f0ebff;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: var(--surface);
+    }
+
+    header a.logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav { display: flex; gap: 1.5rem; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    nav a.nav-nueva {
+      background: var(--accent);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    nav a.nav-nueva:hover { opacity: 0.85; color: white; }
+
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-family: system-ui, sans-serif;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href={base}>📖 Mis citas</a>
+    <nav>
+      <a href={base}>Todas</a>
+      <a href={`${base}libros`}>Libros</a>
+      <a href={`${base}autores`}>Autores</a>
+      <a href={`${base}nueva`} class="nav-nueva">+ Nueva</a>
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>
+    {new Date().getFullYear()} · Guardado para siempre
+  </footer>
+</body>
+</html>

@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import CitaCard from '../components/CitaCard.astro';
+
+const todasLasCitas = await getCollection('citas');
+const citas = todasLasCitas.sort((a, b) =>
+  (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0)
+);
+
+const todasEtiquetas = [...new Set(citas.flatMap(c => c.data.etiquetas))].sort();
+const todosTipos = [...new Set(citas.map(c => c.data.tipo))].sort();
+---
+<Layout title="Mis citas">
+  <div class="cabecera">
+    <h1>Mis citas</h1>
+    <p class="conteo">{citas.length} cita{citas.length !== 1 ? 's' : ''}</p>
+  </div>
+
+  <div class="controles">
+    <input
+      type="search"
+      id="buscador"
+      placeholder="Buscar en citas, libros, autores..."
+      autocomplete="off"
+    />
+
+    <div class="fila-filtros">
+      <span class="label-filtro">Tipo:</span>
+      <div class="filtros-tipo" id="filtros-tipo">
+        <button class="filtro-tipo activo" data-tipo="">Todos</button>
+        {todosTipos.map(t => (
+          <button class="filtro-tipo" data-tipo={t.toLowerCase()}>{t}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="fila-filtros">
+      <span class="label-filtro">Etiqueta:</span>
+      <div class="filtros-etiquetas" id="filtros">
+        <button class="filtro activo" data-etiqueta="">Todas</button>
+        {todasEtiquetas.map(e => (
+          <button class="filtro" data-etiqueta={e}>{e}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div id="lista">
+    {citas.map(async (cita) => {
+      const texto = cita.body.trim();
+      return (
+        <CitaCard
+          tipo={cita.data.tipo}
+          libro={cita.data.libro}
+          autor={cita.data.autor}
+          etiquetas={cita.data.etiquetas}
+          pagina={cita.data.pagina}
+          texto={texto}
+          slug={cita.slug}
+        />
+      );
+    })}
+  </div>
+
+  <p id="sin-resultados" style="display:none; color: var(--muted); font-family: system-ui, sans-serif; text-align:center; padding: 3rem 0;">
+    No hay citas que coincidan.
+  </p>
+</Layout>
+
+<style>
+  .cabecera {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  h1 { font-size: 1.8rem; letter-spacing: -0.03em; }
+  .conteo { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+
+  .controles { margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+  #buscador {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: system-ui, sans-serif;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  #buscador:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+
+  .fila-filtros { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+  .label-filtro {
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .filtros-tipo, .filtros-etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .filtro, .filtro-tipo {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .filtro:hover, .filtro.activo,
+  .filtro-tipo:hover, .filtro-tipo.activo {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+</style>
+
+<script>
+  const buscador = document.getElementById('buscador') as HTMLInputElement;
+  const lista = document.getElementById('lista')!;
+  const sinResultados = document.getElementById('sin-resultados')!;
+  const citas = Array.from(lista.querySelectorAll<HTMLElement>('.cita'));
+  const botones = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtro'));
+  const botonesTipo = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtro-tipo'));
+
+  let etiquetaActiva = '';
+  let tipoActivo = '';
+
+  function filtrar() {
+    const q = buscador.value.toLowerCase().trim();
+    let visibles = 0;
+
+    for (const cita of citas) {
+      const coincideTexto = !q
+        || cita.dataset.texto!.includes(q)
+        || cita.dataset.libro!.includes(q)
+        || cita.dataset.autor!.includes(q)
+        || cita.dataset.etiquetas!.includes(q)
+        || cita.dataset.tipo!.includes(q);
+
+      const coincideEtiqueta = !etiquetaActiva
+        || cita.dataset.etiquetas!.split(' ').includes(etiquetaActiva);
+
+      const coincideTipo = !tipoActivo
+        || cita.dataset.tipo! === tipoActivo;
+
+      const visible = coincideTexto && coincideEtiqueta && coincideTipo;
+      cita.style.display = visible ? '' : 'none';
+      if (visible) visibles++;
+    }
+
+    sinResultados.style.display = visibles === 0 ? '' : 'none';
+  }
+
+  buscador.addEventListener('input', filtrar);
+
+  for (const btn of botones) {
+    btn.addEventListener('click', () => {
+      etiquetaActiva = btn.dataset.etiqueta ?? '';
+      botones.forEach(b => b.classList.toggle('activo', b === btn));
+      filtrar();
+    });
+  }
+
+  for (const btn of botonesTipo) {
+    btn.addEventListener('click', () => {
+      tipoActivo = btn.dataset.tipo ?? '';
+      botonesTipo.forEach(b => b.classList.toggle('activo', b === btn));
+      filtrar();
+    });
+  }
+</script>

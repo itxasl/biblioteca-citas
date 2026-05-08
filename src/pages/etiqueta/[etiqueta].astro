@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CitaCard from '../../components/CitaCard.astro';
+
+export async function getStaticPaths() {
+  const citas = await getCollection('citas');
+  const etiquetas = [...new Set(citas.flatMap(c => c.data.etiquetas))];
+  return etiquetas.map(etiqueta => ({
+    params: { etiqueta: etiqueta.toLowerCase() },
+    props: { etiqueta },
+  }));
+}
+
+const { etiqueta } = Astro.props;
+const todasLasCitas = await getCollection('citas');
+const citas = todasLasCitas
+  .filter(c => c.data.etiquetas.map(e => e.toLowerCase()).includes(etiqueta.toLowerCase()))
+  .sort((a, b) => (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0));
+---
+<Layout title={`#${etiqueta} · Mis citas`}>
+  <div class="cabecera">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>← Todas las citas</a></p>
+    <h1>#{etiqueta}</h1>
+    <p class="conteo">{citas.length} cita{citas.length !== 1 ? 's' : ''}</p>
+  </div>
+
+  {citas.map(cita => (
+    <CitaCard
+      tipo={cita.data.tipo}
+      libro={cita.data.libro}
+      autor={cita.data.autor}
+      etiquetas={cita.data.etiquetas}
+      pagina={cita.data.pagina}
+      texto={cita.body.trim()}
+      slug={cita.slug}
+    />
+  ))}
+</Layout>
+
+<style>
+  .cabecera { margin-bottom: 2rem; }
+  .breadcrumb { font-family: system-ui, sans-serif; font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  h1 { font-size: 1.8rem; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+  .conteo { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+</style>

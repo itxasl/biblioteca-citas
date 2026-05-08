@@ -1,0 +1,15 @@
+{
+  "name": "biblioteca-citas",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "nueva-cita": "node scripts/nueva-cita.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^8.3.4",
+    "astro": "^4.16.0"
+  }
+}

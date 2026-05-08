@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { slugLibro } from '../utils';
+
+const citas = await getCollection('citas');
+
+const librosMap = new Map<string, { autor: string; count: number; slug: string }>();
+for (const cita of citas) {
+  const key = cita.data.libro;
+  const prev = librosMap.get(key);
+  librosMap.set(key, {
+    autor: cita.data.autor,
+    count: (prev?.count ?? 0) + 1,
+    slug: slugLibro(key),
+  });
+}
+
+const libros = [...librosMap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Libros · Mis citas">
+  <h1>Libros</h1>
+  <p class="sub">{libros.length} libro{libros.length !== 1 ? 's' : ''}</p>
+
+  <ul class="lista">
+    {libros.map(([titulo, { autor, count, slug }]) => (
+      <li>
+        <a href={`${base}libro/${slug}`}>
+          <span class="titulo">{titulo}</span>
+          <span class="autor">{autor}</span>
+          <span class="badge">{count} cita{count !== 1 ? 's' : ''}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  h1 { font-size: 1.8rem; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+  .sub { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; margin-bottom: 2rem; }
+
+  .lista { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .lista a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+  }
+  .lista a:hover { border-color: var(--accent); }
+
+  .titulo { font-style: italic; font-family: Georgia, serif; font-size: 1rem; flex: 1; }
+  .autor { color: var(--muted); font-size: 0.85rem; }
+  .badge {
+    margin-left: auto;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+</style>

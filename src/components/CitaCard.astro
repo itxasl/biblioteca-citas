@@ -1,0 +1,112 @@
+---
+interface Props {
+  tipo: string;
+  libro: string;
+  autor: string;
+  etiquetas: string[];
+  pagina?: number;
+  texto: string;
+  slug: string;
+}
+import { slugLibro } from '../utils';
+const { tipo, libro, autor, etiquetas, pagina, texto, slug } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const iconoTipo: Record<string, string> = {
+  libro: '📖',
+  poema: '✍️',
+  'canción': '🎵',
+};
+---
+<article
+  class="cita"
+  data-texto={texto.toLowerCase()}
+  data-libro={libro.toLowerCase()}
+  data-autor={autor.toLowerCase()}
+  data-etiquetas={etiquetas.join(' ').toLowerCase()}
+  data-tipo={tipo.toLowerCase()}
+>
+  <blockquote>{texto}</blockquote>
+  <footer>
+    <div class="meta">
+      <a class="libro" href={`${base}libro/${slugLibro(libro)}`}>{libro}</a>
+      <span class="autor">— {autor}{pagina ? `, p.${pagina}` : ''}</span>
+    </div>
+    <div class="derecha">
+      <span class={`tipo tipo-${tipo.toLowerCase().replace('ó','o')}`}>
+        {iconoTipo[tipo] ?? '📄'} {tipo}
+      </span>
+      <div class="etiquetas">
+        {etiquetas.map(e => (
+          <a href={`${base}etiqueta/${e.toLowerCase()}`} class="etiqueta">{e}</a>
+        ))}
+      </div>
+    </div>
+  </footer>
+</article>
+
+<style>
+  .cita {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  blockquote {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 1rem;
+    white-space: pre-wrap;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .meta { font-family: system-ui, sans-serif; font-size: 0.85rem; }
+
+  .libro {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .libro:hover { text-decoration: underline; }
+
+  .autor { color: var(--muted); }
+
+  .derecha { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+
+  .tipo {
+    font-family: system-ui, sans-serif;
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .tipo-libro   { background: #e8f4fd; color: #2980b9; }
+  .tipo-poema   { background: #fdf0fb; color: #8e44ad; }
+  .tipo-cancion { background: #fef9e7; color: #d68910; }
+
+  .etiquetas { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+  .etiqueta {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .etiqueta:hover { background: var(--accent); color: white; }
+</style>
