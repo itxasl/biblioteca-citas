@@ -1,59 +1,60 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Layout title="Nueva cita · Edoze gauza">
+<Layout title="Nueva entrada · Edoze gauza">
   <div class="cabecera">
-    <h1>Nueva cita</h1>
+    <div class="label">NUEVA ENTRADA</div>
   </div>
 
-  <form id="form" novalidate>
-    <div class="campo">
-      <label>Tipo</label>
-      <div class="radio-grupo">
-        <label class="radio"><input type="radio" name="tipo" value="libro" checked /> 📖 Libro</label>
-        <label class="radio"><input type="radio" name="tipo" value="poema" /> ✍️ Poema</label>
-        <label class="radio"><input type="radio" name="tipo" value="canción" /> 🎵 Canción</label>
-      </div>
-    </div>
-
-    <div class="fila">
+  <div class="modal">
+    <form id="form" novalidate>
       <div class="campo">
-        <label for="titulo" id="label-titulo">Libro</label>
-        <input id="titulo" name="titulo" type="text" placeholder="Título de la obra" required />
+        <label>TIPO</label>
+        <select id="tipo" name="tipo">
+          <option value="libro">Libro</option>
+          <option value="poema">Poema</option>
+          <option value="canción">Canción</option>
+        </select>
       </div>
+
       <div class="campo">
-        <label for="autor">Autor / artista</label>
-        <input id="autor" name="autor" type="text" placeholder="Nombre completo" required />
+        <label for="texto">TEXTO</label>
+        <textarea id="texto" name="texto" placeholder="Escribe o pega el texto aquí..."></textarea>
       </div>
-    </div>
 
-    <div class="fila">
-      <div class="campo" id="campo-pagina">
-        <label for="pagina">Página <span class="opcional">(opcional)</span></label>
-        <input id="pagina" name="pagina" type="number" min="1" placeholder="42" />
-      </div>
       <div class="campo">
-        <label for="etiquetas">Etiquetas <span class="opcional">(separadas por coma)</span></label>
-        <input id="etiquetas" name="etiquetas" type="text" placeholder="amor, melancolía, tiempo" />
+        <label for="autor">AUTOR / ARTISTA</label>
+        <input id="autor" type="text" placeholder="Nombre del autor" />
       </div>
-    </div>
 
-    <div class="campo">
-      <label for="texto">Texto</label>
-      <textarea id="texto" name="texto" rows="5" placeholder="Escribe aquí la cita, el poema o la letra..." required></textarea>
-    </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="titulo" id="label-titulo">OBRA</label>
+          <input id="titulo" type="text" placeholder="Título" />
+        </div>
+        <div class="campo" id="campo-pagina">
+          <label for="pagina">PÁGINA</label>
+          <input id="pagina" type="number" min="1" placeholder="42" />
+        </div>
+      </div>
 
-    <div class="acciones">
-      <button type="submit" id="btn-guardar" class="btn-principal">Guardar cita</button>
-    </div>
+      <div class="campo">
+        <label for="etiquetas">ETIQUETAS <span class="opc">(separadas por coma)</span></label>
+        <input id="etiquetas" type="text" placeholder="amor, melancolía, tiempo" />
+      </div>
 
-    <div id="mensaje" class="mensaje" style="display:none"></div>
-  </form>
+      <div class="acciones">
+        <button type="submit" id="btn-guardar">Guardar entrada</button>
+      </div>
+
+      <div id="mensaje" class="mensaje" style="display:none"></div>
+    </form>
+  </div>
 
   <div id="preview" class="preview" style="display:none">
     <div class="preview-header">
-      <span class="preview-label">Vista previa</span>
+      <span>VISTA PREVIA</span>
       <span id="preview-nombre" class="preview-nombre"></span>
     </div>
     <pre id="preview-contenido"></pre>
@@ -62,219 +63,190 @@ const base = import.meta.env.BASE_URL;
 
 <style>
   .cabecera { margin-bottom: 2rem; }
-  h1 { font-size: 1.8rem; letter-spacing: -0.03em; }
+  .label { font-size: 10px; letter-spacing: 0.2em; color: var(--faint); }
 
-  form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .modal {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 560px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 1.1rem; }
 
   .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  @media (max-width: 540px) { .fila { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .fila { grid-template-columns: 1fr; } }
 
-  .campo { display: flex; flex-direction: column; gap: 0.35rem; }
+  .campo { display: flex; flex-direction: column; gap: 4px; }
 
   label {
-    font-family: system-ui, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--faint);
   }
-  .opcional { font-weight: 400; color: var(--muted); }
+  .opc { letter-spacing: 0.05em; font-size: 9px; }
 
-  input[type="text"], input[type="number"], textarea {
-    padding: 0.65rem 0.9rem;
-    font-size: 0.95rem;
-    font-family: system-ui, sans-serif;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
+  input, textarea, select {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 8px 10px;
     color: var(--text);
     outline: none;
     width: 100%;
   }
-  input:focus, textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-light);
-  }
-  input.error, textarea.error { border-color: #e74c3c; }
+  input:focus, textarea:focus, select:focus { border-color: var(--text); }
+  input.error, textarea.error { border-color: #c0392b; }
 
-  textarea { resize: vertical; font-family: Georgia, serif; font-size: 1rem; line-height: 1.6; }
+  textarea { height: 110px; resize: vertical; font-family: 'EB Garamond', serif; font-size: 15px;  }
 
-  .radio-grupo { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-  .radio {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: system-ui, sans-serif;
-    font-size: 0.9rem;
-    cursor: pointer;
-    font-weight: 400;
-  }
-  .radio input { width: auto; cursor: pointer; accent-color: var(--accent); }
+  .acciones { margin-top: 0.5rem; }
 
-  .acciones { display: flex; gap: 0.75rem; flex-wrap: wrap; padding-top: 0.5rem; }
-
-  .btn-principal {
-    background: var(--accent);
-    color: white;
+  button[type="submit"] {
+    padding: 9px 20px;
+    background: var(--text);
+    color: var(--surface);
     border: none;
-    padding: 0.75rem 1.75rem;
-    border-radius: 8px;
-    font-family: system-ui, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
+    border-radius: var(--radius);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
     cursor: pointer;
+    transition: opacity 0.15s;
   }
-  .btn-principal:hover { opacity: 0.9; }
-  .btn-principal:disabled { opacity: 0.6; cursor: not-allowed; }
+  button[type="submit"]:hover { opacity: 0.75; }
+  button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .mensaje {
-    padding: 0.85rem 1.1rem;
-    border-radius: 8px;
-    font-family: system-ui, sans-serif;
-    font-size: 0.9rem;
-    margin-top: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 12px;
+    letter-spacing: 0.04em;
   }
-  .mensaje.ok { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
-  .mensaje.err { background: #fdf2f0; color: #c0392b; border: 1px solid #f1948a; }
+  .mensaje.ok  { background: #eafaf1; color: #1e8449; border: 0.5px solid #a9dfbf; }
+  .mensaje.err { background: #fdf2f0; color: #c0392b; border: 0.5px solid #f1948a; }
 
   .preview {
     margin-top: 2rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    max-width: 560px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
     overflow: hidden;
   }
   .preview-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 1rem;
-    background: var(--accent-light);
-    border-bottom: 1px solid var(--border);
-    font-family: system-ui, sans-serif;
-    font-size: 0.82rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--faint);
   }
-  .preview-label { color: var(--accent); font-weight: 600; }
-  .preview-nombre { color: var(--muted); font-style: italic; }
-
+  .preview-nombre {  }
   pre {
-    padding: 1rem 1.2rem;
-    background: #f8f7f5;
-    font-size: 0.85rem;
+    padding: 1rem;
+    background: var(--surface);
+    font-size: 12px;
     line-height: 1.6;
     overflow-x: auto;
     margin: 0;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
   }
 </style>
 
 <script define:vars={{ base }}>
   function slugify(s) {
-    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   }
-
   function nombreArchivo(autor, titulo) {
     const apellido = autor.trim().split(' ').pop() ?? autor;
-    const palabraTitulo = titulo.trim().split(' ').find(p => p.length > 3) ?? titulo.split(' ')[0];
-    return `${slugify(apellido)}-${slugify(palabraTitulo)}.md`;
+    const palabra  = titulo.trim().split(' ').find(p => p.length > 3) ?? titulo.split(' ')[0];
+    return `${slugify(apellido)}-${slugify(palabra)}.md`;
   }
-
-  function leerFormulario() {
-    const tipo = document.querySelector('input[name="tipo"]:checked').value;
-    const titulo = document.getElementById('titulo').value.trim();
-    const autor = document.getElementById('autor').value.trim();
-    const pagina = document.getElementById('pagina').value.trim();
-    const etiquetasRaw = document.getElementById('etiquetas').value.trim();
-    const texto = document.getElementById('texto').value.trim();
-    const etiquetas = etiquetasRaw
-      ? etiquetasRaw.split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
-      : [];
-    return { tipo, titulo, autor, pagina, etiquetas, texto };
+  function leer() {
+    return {
+      tipo:      document.getElementById('tipo').value,
+      titulo:    document.getElementById('titulo').value.trim(),
+      autor:     document.getElementById('autor').value.trim(),
+      pagina:    document.getElementById('pagina').value.trim(),
+      etiquetas: document.getElementById('etiquetas').value.trim()
+        .split(',').map(e=>e.trim().toLowerCase()).filter(Boolean),
+      texto:     document.getElementById('texto').value.trim(),
+    };
   }
-
-  function generarContenido({ tipo, titulo, autor, pagina, etiquetas, texto }) {
-    const hoy = new Date().toISOString().split('T')[0];
-    const paginaYaml = tipo === 'libro' && pagina && !isNaN(Number(pagina)) ? `\npagina: ${Number(pagina)}` : '';
-    const etiquetasYaml = etiquetas.length ? `\netiquetas: [${etiquetas.map(e => `"${e}"`).join(', ')}]` : '';
-    return `---\ntipo: ${tipo}\nlibro: "${titulo}"\nautor: "${autor}"${paginaYaml}${etiquetasYaml}\nfecha: ${hoy}\n---\n\n${texto}\n`;
+  function generar(d) {
+    const hoy   = new Date().toISOString().split('T')[0];
+    const pag   = d.tipo === 'libro' && d.pagina && !isNaN(+d.pagina) ? `\npagina: ${+d.pagina}` : '';
+    const etqs  = d.etiquetas.length ? `\netiquetas: [${d.etiquetas.map(e=>`"${e}"`).join(', ')}]` : '';
+    return `---\ntipo: ${d.tipo}\nlibro: "${d.titulo}"\nautor: "${d.autor}"${pag}${etqs}\nfecha: ${hoy}\n---\n\n${d.texto}\n`;
   }
-
   function validar() {
-    const campos = ['titulo', 'autor', 'texto'];
     let ok = true;
-    for (const id of campos) {
+    for (const id of ['titulo','autor','texto']) {
       const el = document.getElementById(id);
       if (!el.value.trim()) { el.classList.add('error'); ok = false; }
       else el.classList.remove('error');
     }
     return ok;
   }
-
-  function mostrarMensaje(tipo, texto) {
+  function mensaje(tipo, txt) {
     const el = document.getElementById('mensaje');
     el.className = `mensaje ${tipo}`;
-    el.textContent = texto;
+    el.textContent = txt;
     el.style.display = '';
   }
 
-  // Label según tipo
-  const radios = document.querySelectorAll('input[name="tipo"]');
-  const labelTitulo = document.getElementById('label-titulo');
-  const campoPagina = document.getElementById('campo-pagina');
-  const labeles = { libro: 'Libro', poema: 'Colección / poemario', 'canción': 'Álbum o canción' };
-
-  function actualizarTipo() {
-    const tipo = document.querySelector('input[name="tipo"]:checked').value;
-    labelTitulo.textContent = labeles[tipo] ?? 'Obra';
-    campoPagina.style.display = tipo === 'libro' ? '' : 'none';
-  }
-  radios.forEach(r => r.addEventListener('change', actualizarTipo));
-  actualizarTipo();
+  // Tipo → label y visibilidad de página
+  const tipoSel    = document.getElementById('tipo');
+  const labelTit   = document.getElementById('label-titulo');
+  const campoPag   = document.getElementById('campo-pagina');
+  const labeles    = { libro:'OBRA', poema:'COLECCIÓN', 'canción':'ÁLBUM / CANCIÓN' };
+  tipoSel.addEventListener('change', () => {
+    labelTit.textContent = labeles[tipoSel.value] ?? 'OBRA';
+    campoPag.style.display = tipoSel.value === 'libro' ? '' : 'none';
+  });
 
   // Preview en tiempo real
-  const preview = document.getElementById('preview');
-  const previewContenido = document.getElementById('preview-contenido');
-  const previewNombre = document.getElementById('preview-nombre');
+  const preview  = document.getElementById('preview');
+  const preConts = document.getElementById('preview-contenido');
+  const preNom   = document.getElementById('preview-nombre');
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    el.addEventListener('input', () => {
+      const d = leer();
+      if (!d.titulo && !d.autor && !d.texto) { preview.style.display = 'none'; return; }
+      preConts.textContent = generar(d);
+      preNom.textContent   = nombreArchivo(d.autor || 'autor', d.titulo || 'titulo');
+      preview.style.display = '';
+    });
+  });
 
-  function actualizarPreview() {
-    const { titulo, autor, texto } = leerFormulario();
-    if (!titulo && !autor && !texto) { preview.style.display = 'none'; return; }
-    const datos = leerFormulario();
-    previewContenido.textContent = generarContenido(datos);
-    previewNombre.textContent = nombreArchivo(datos.autor || 'autor', datos.titulo || 'titulo');
-    preview.style.display = '';
-  }
-  document.querySelectorAll('input, textarea').forEach(c => c.addEventListener('input', actualizarPreview));
-
-  // Guardar
-  document.getElementById('form').addEventListener('submit', async (e) => {
+  // Submit
+  document.getElementById('form').addEventListener('submit', async e => {
     e.preventDefault();
     if (!validar()) return;
-
     const btn = document.getElementById('btn-guardar');
     btn.disabled = true;
     btn.textContent = 'Guardando...';
     document.getElementById('mensaje').style.display = 'none';
-
-    const datos = leerFormulario();
-
     try {
-      const res = await fetch(`${base}api/nueva-cita`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos),
-      });
+      const res  = await fetch(`${base}api/nueva-cita`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(leer()) });
       const json = await res.json();
       if (res.ok) {
-        mostrarMensaje('ok', `✓ Guardado como "${json.archivo}" en src/content/citas/`);
+        mensaje('ok', `✓ Guardado como "${json.archivo}"`);
         document.getElementById('form').reset();
-        actualizarTipo();
         preview.style.display = 'none';
       } else {
-        mostrarMensaje('err', `Error: ${json.error}`);
+        mensaje('err', `Error: ${json.error}`);
       }
     } catch {
-      mostrarMensaje('err', 'No se pudo conectar con el servidor. Asegúrate de que el servidor de desarrollo está activo.');
+      mensaje('err', 'No se pudo conectar. ¿Está el servidor activo?');
     }
-
     btn.disabled = false;
-    btn.textContent = 'Guardar cita';
+    btn.textContent = 'Guardar entrada';
   });
 </script>

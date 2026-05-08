@@ -20,13 +20,13 @@ const citas = todasLasCitas
   .sort((a, b) => (a.data.pagina ?? 0) - (b.data.pagina ?? 0));
 
 const autor = citas[0]?.data.autor ?? '';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Layout title={`${libroNombre} · Edoze gauza`}>
   <div class="cabecera">
-    <p class="breadcrumb"><a href={import.meta.env.BASE_URL + 'libros'}>← Libros</a></p>
-    <h1>{libroNombre}</h1>
-    <p class="autor">{autor}</p>
-    <p class="conteo">{citas.length} cita{citas.length !== 1 ? 's' : ''}</p>
+    <a href={`${base}libros`} class="back">← LIBROS</a>
+    <h1 class="titulo">{libroNombre}</h1>
+    <div class="sub">{autor} · {citas.length} entrada{citas.length !== 1 ? 's' : ''}</div>
   </div>
 
   {citas.map(cita => (
@@ -44,9 +44,14 @@ const autor = citas[0]?.data.autor ?? '';
 
 <style>
   .cabecera { margin-bottom: 2rem; }
-  .breadcrumb { font-family: system-ui, sans-serif; font-size: 0.85rem; margin-bottom: 0.75rem; }
-  .breadcrumb a { color: var(--accent); text-decoration: none; }
-  h1 { font-size: 1.8rem; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
-  .autor { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.95rem; margin-bottom: 0.25rem; }
-  .conteo { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  .back { font-size: 10px; letter-spacing: 0.18em; color: var(--faint); text-decoration: none; display: block; margin-bottom: 0.75rem; }
+  .back:hover { color: var(--text); }
+  .titulo {
+    font-family: 'EB Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    
+    margin-bottom: 0.3rem;
+  }
+  .sub { font-size: 11px; letter-spacing: 0.06em; color: var(--muted); }
 </style>

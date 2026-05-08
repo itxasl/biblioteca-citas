@@ -1,8 +1,9 @@
 ---
 interface Props {
   title?: string;
+  wide?: boolean;
 }
-const { title = 'Edoze gauza' } = Astro.props;
+const { title = 'Edoze gauza', wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
@@ -11,84 +12,84 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #faf9f7;
-      --surface: #ffffff;
-      --border: #e5e2dd;
-      --text: #1a1a1a;
-      --muted: #6b6560;
-      --accent: #7c5cbf;
-      --accent-light: #f0ebff;
+      --bg:        #f0ede7;
+      --bg2:       #f7f5f1;
+      --surface:   #ffffff;
+      --border:    #e8e3da;
+      --border2:   #d4cfc6;
+      --text:      #1a1916;
+      --muted:     #6b6560;
+      --faint:     #9e9890;
+      --accent:    #7F77DD;
+      --radius:    4px;
+      --radius-lg: 8px;
     }
 
     body {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'DM Mono', monospace;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
       min-height: 100vh;
     }
 
     header {
-      border-bottom: 1px solid var(--border);
-      padding: 1.25rem 2rem;
+      border-bottom: 0.5px solid var(--border2);
+      padding: 1.4rem 2rem;
       display: flex;
-      align-items: center;
-      gap: 2rem;
+      align-items: baseline;
+      justify-content: space-between;
       background: var(--surface);
     }
 
-    header a.logo {
-      font-size: 1.1rem;
-      font-weight: bold;
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
       color: var(--text);
       text-decoration: none;
-      letter-spacing: -0.02em;
     }
+    .logo em {  color: var(--muted); }
 
-    nav { display: flex; gap: 1.5rem; }
+    nav { display: flex; gap: 1.75rem; align-items: center; }
 
     nav a {
+      font-size: 11px;
+      letter-spacing: 0.14em;
       color: var(--muted);
       text-decoration: none;
-      font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
+      text-transform: uppercase;
     }
-
-    nav a:hover { color: var(--accent); }
+    nav a:hover { color: var(--text); }
+    nav a.activa { color: var(--text); border-bottom: 1px solid var(--text); }
 
     nav a.nav-nueva {
-      background: var(--accent);
-      color: white;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-weight: 600;
+      background: var(--text);
+      color: var(--surface);
+      padding: 5px 12px;
+      border-radius: var(--radius);
+      letter-spacing: 0.12em;
     }
-    nav a.nav-nueva:hover { opacity: 0.85; color: white; }
+    nav a.nav-nueva:hover { opacity: 0.75; }
 
-    main {
-      max-width: 800px;
+    .page-wrap {
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem;
+      padding: 2.5rem 2rem;
     }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-family: system-ui, sans-serif;
-      border-top: 1px solid var(--border);
-      margin-top: 4rem;
-    }
+    .page-wrap.wide { max-width: 100%; }
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href={base}>📖 Edoze gauza</a>
+    <a class="logo" href={base}>edoze <em>gauza</em></a>
     <nav>
       <a href={base}>Todas</a>
       <a href={`${base}libros`}>Libros</a>
@@ -96,11 +97,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <a href={`${base}nueva`} class="nav-nueva">+ Nueva</a>
     </nav>
   </header>
-  <main>
+  <div class={`page-wrap${wide ? ' wide' : ''}`}>
     <slot />
-  </main>
-  <footer>
-    {new Date().getFullYear()} · Guardado para siempre
-  </footer>
+  </div>
 </body>
 </html>

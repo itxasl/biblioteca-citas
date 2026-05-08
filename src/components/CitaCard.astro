@@ -10,103 +10,106 @@ interface Props {
 }
 import { slugLibro } from '../utils';
 const { tipo, libro, autor, etiquetas, pagina, texto, slug } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-const iconoTipo: Record<string, string> = {
-  libro: '📖',
-  poema: '✍️',
-  'canción': '🎵',
+const dotColor: Record<string, string> = {
+  libro:    '#7F77DD',
+  poema:    '#1D9E75',
+  'canción':'#BA7517',
 };
+const color = dotColor[tipo] ?? '#9e9890';
 ---
 <article
-  class="cita"
+  class="entrada"
   data-texto={texto.toLowerCase()}
   data-libro={libro.toLowerCase()}
   data-autor={autor.toLowerCase()}
   data-etiquetas={etiquetas.join(' ').toLowerCase()}
   data-tipo={tipo.toLowerCase()}
 >
-  <blockquote>{texto}</blockquote>
-  <footer>
-    <div class="meta">
-      <a class="libro" href={`${base}libro/${slugLibro(libro)}`}>{libro}</a>
-      <span class="autor">— {autor}{pagina ? `, p.${pagina}` : ''}</span>
-    </div>
-    <div class="derecha">
-      <span class={`tipo tipo-${tipo.toLowerCase().replace('ó','o')}`}>
-        {iconoTipo[tipo] ?? '📄'} {tipo}
-      </span>
-      <div class="etiquetas">
-        {etiquetas.map(e => (
-          <a href={`${base}etiqueta/${e.toLowerCase()}`} class="etiqueta">{e}</a>
-        ))}
-      </div>
-    </div>
-  </footer>
+  <div class="tipo-fila">
+    <span class="dot" style={`background:${color}`}></span>
+    <span class="tipo-label">{tipo.toUpperCase()}</span>
+    {etiquetas.slice(0, 2).map(e => (
+      <a href={`${base}etiqueta/${e.toLowerCase()}`} class="tag">{e}</a>
+    ))}
+  </div>
+
+  <blockquote class="texto">{texto}</blockquote>
+
+  <div class="meta">
+    <a class="autor-link" href={`${base}autor/${autor.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')}`}>
+      <strong>{autor}</strong>
+    </a>
+    <span class="sep">·</span>
+    <a class="libro-link" href={`${base}libro/${slugLibro(libro)}`}>{libro}{pagina ? `, p.${pagina}` : ''}</a>
+  </div>
 </article>
 
 <style>
-  .cita {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 6px;
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 1.25rem;
+  .entrada {
+    padding: 1.4rem 0;
+    border-bottom: 0.5px solid var(--border);
+    cursor: default;
+  }
+  .entrada:last-child { border-bottom: none; }
+
+  .tipo-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
   }
 
-  blockquote {
-    font-size: 1.05rem;
-    font-style: italic;
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tipo-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--faint);
+  }
+
+  .tag {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--faint);
+    text-decoration: none;
+    border: 0.5px solid var(--border2);
+    border-radius: 2px;
+    padding: 2px 7px;
+    text-transform: uppercase;
+  }
+  .tag:hover { color: var(--text); border-color: var(--text); }
+
+  .texto {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    
+    line-height: 1.5;
     color: var(--text);
-    margin-bottom: 1rem;
+    margin-bottom: 0.7rem;
     white-space: pre-wrap;
   }
 
-  footer {
+  .meta {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.4rem;
     flex-wrap: wrap;
   }
 
-  .meta { font-family: system-ui, sans-serif; font-size: 0.85rem; }
-
-  .libro {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .libro:hover { text-decoration: underline; }
-
-  .autor { color: var(--muted); }
-
-  .derecha { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
-
-  .tipo {
-    font-family: system-ui, sans-serif;
-    font-size: 0.72rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-  .tipo-libro   { background: #e8f4fd; color: #2980b9; }
-  .tipo-poema   { background: #fdf0fb; color: #8e44ad; }
-  .tipo-cancion { background: #fef9e7; color: #d68910; }
-
-  .etiquetas { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-
-  .etiqueta {
-    background: var(--accent-light);
-    color: var(--accent);
-    font-family: system-ui, sans-serif;
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    text-decoration: none;
-  }
-  .etiqueta:hover { background: var(--accent); color: white; }
+  .autor-link { color: var(--text); text-decoration: none; font-weight: 400; }
+  .autor-link:hover { text-decoration: underline; }
+  .sep { color: var(--faint); }
+  .libro-link { color: var(--muted); text-decoration: none; }
+  .libro-link:hover { color: var(--text); }
 </style>

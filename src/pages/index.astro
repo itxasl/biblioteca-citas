@@ -8,171 +8,340 @@ const citas = todasLasCitas.sort((a, b) =>
   (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0)
 );
 
+const destacada = citas[0];
+
 const todasEtiquetas = [...new Set(citas.flatMap(c => c.data.etiquetas))].sort();
-const todosTipos = [...new Set(citas.map(c => c.data.tipo))].sort();
+const todosTipos    = [...new Set(citas.map(c => c.data.tipo))].sort();
+
+// Sidebar stats
+const porTipo = Object.fromEntries(
+  todosTipos.map(t => [t, citas.filter(c => c.data.tipo === t).length])
+);
+const autoresMap = new Map<string, number>();
+for (const c of citas) autoresMap.set(c.data.autor, (autoresMap.get(c.data.autor) ?? 0) + 1);
+const topAutores = [...autoresMap.entries()].sort((a,b) => b[1]-a[1]).slice(0, 5);
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Layout title="Edoze gauza">
-  <div class="cabecera">
-    <h1>Edoze gauza</h1>
-    <p class="conteo">{citas.length} cita{citas.length !== 1 ? 's' : ''}</p>
+<Layout title="Edoze gauza" wide={true}>
+
+  {destacada && (
+    <section class="hero">
+      <div class="hero-label">ENTRADA RECIENTE</div>
+      <blockquote class="hero-quote">{destacada.body.trim()}</blockquote>
+      <div class="hero-meta">
+        <strong>{destacada.data.autor}</strong>
+        <span class="sep">·</span>
+        {destacada.data.libro}
+      </div>
+    </section>
+  )}
+
+  <div class="filtros-bar">
+    <button class="tag activo" data-tipo="">TODO</button>
+    {todosTipos.map(t => (
+      <button class="tag" data-tipo={t.toLowerCase()}>{t.toUpperCase()}</button>
+    ))}
+    <span class="divider">|</span>
+    {todasEtiquetas.map(e => (
+      <button class="tag" data-etiqueta={e}>{e.toUpperCase()}</button>
+    ))}
   </div>
 
-  <div class="controles">
-    <input
-      type="search"
-      id="buscador"
-      placeholder="Buscar en citas, libros, autores..."
-      autocomplete="off"
-    />
-
-    <div class="fila-filtros">
-      <span class="label-filtro">Tipo:</span>
-      <div class="filtros-tipo" id="filtros-tipo">
-        <button class="filtro-tipo activo" data-tipo="">Todos</button>
-        {todosTipos.map(t => (
-          <button class="filtro-tipo" data-tipo={t.toLowerCase()}>{t}</button>
-        ))}
-      </div>
-    </div>
-
-    <div class="fila-filtros">
-      <span class="label-filtro">Etiqueta:</span>
-      <div class="filtros-etiquetas" id="filtros">
-        <button class="filtro activo" data-etiqueta="">Todas</button>
-        {todasEtiquetas.map(e => (
-          <button class="filtro" data-etiqueta={e}>{e}</button>
-        ))}
-      </div>
-    </div>
+  <div class="buscador-wrap">
+    <input id="buscador" type="search" placeholder="Buscar..." autocomplete="off" />
   </div>
 
-  <div id="lista">
-    {citas.map(async (cita) => {
-      const texto = cita.body.trim();
-      return (
+  <div class="main-grid">
+    <div class="entradas" id="lista">
+      {citas.map(cita => (
         <CitaCard
           tipo={cita.data.tipo}
           libro={cita.data.libro}
           autor={cita.data.autor}
           etiquetas={cita.data.etiquetas}
           pagina={cita.data.pagina}
-          texto={texto}
+          texto={cita.body.trim()}
           slug={cita.slug}
         />
-      );
-    })}
-  </div>
+      ))}
+      <p id="sin-resultados" style="display:none" class="vacio">No hay entradas que coincidan.</p>
+    </div>
 
-  <p id="sin-resultados" style="display:none; color: var(--muted); font-family: system-ui, sans-serif; text-align:center; padding: 3rem 0;">
-    No hay citas que coincidan.
-  </p>
+    <aside class="sidebar">
+      <div class="bloque">
+        <div class="bloque-titulo">MI BIBLIOTECA</div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-num">{citas.length}</span>
+            <span class="stat-label">ENTRADAS</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">{autoresMap.size}</span>
+            <span class="stat-label">AUTORES</span>
+          </div>
+          {Object.entries(porTipo).map(([tipo, n]) => (
+            <div class="stat">
+              <span class="stat-num">{n}</span>
+              <span class="stat-label">{tipo.toUpperCase()}S</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bloque">
+        <div class="bloque-titulo">AUTORES FRECUENTES</div>
+        <ul class="autor-lista">
+          {topAutores.map(([nombre, n]) => (
+            <li class="autor-fila">
+              <a href={`${base}autor/${nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')}`} class="autor-nombre">{nombre}</a>
+              <span class="autor-count">{n} entrada{n !== 1 ? 's' : ''}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a href={`${base}nueva`} class="btn-nueva">+ NUEVA ENTRADA</a>
+    </aside>
+  </div>
 </Layout>
 
 <style>
-  .cabecera {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 2rem;
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 2.5rem 0 2rem;
+    margin-bottom: 0;
   }
-  h1 { font-size: 1.8rem; letter-spacing: -0.03em; }
-  .conteo { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--faint);
+    margin-bottom: 0.75rem;
+  }
+  .hero-quote {
+    font-family: 'EB Garamond', serif;
+    font-size: 34px;
+    font-weight: 300;
+    
+    line-height: 1.3;
+    color: var(--text);
+    max-width: 600px;
+    margin-bottom: 1rem;
+  }
+  .hero-meta {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    display: flex;
+    gap: 0.4rem;
+  }
+  .hero-meta strong { color: var(--text); font-weight: 400; }
+  .sep { color: var(--faint); }
 
-  .controles { margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  /* Filters */
+  .filtros-bar {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 0;
+  }
 
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 4px 10px;
+    border: 0.5px solid var(--border2);
+    border-radius: 2px;
+    cursor: pointer;
+    color: var(--muted);
+    background: transparent;
+    transition: all 0.12s;
+  }
+  .tag:hover, .tag.activo {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+
+  .divider {
+    color: var(--border2);
+    font-size: 12px;
+    padding: 0 0.25rem;
+  }
+
+  /* Search */
+  .buscador-wrap {
+    padding: 1rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
   #buscador {
     width: 100%;
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    font-family: system-ui, sans-serif;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    max-width: 400px;
     background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 7px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
     color: var(--text);
     outline: none;
   }
-  #buscador:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+  #buscador:focus { border-color: var(--text); }
+  #buscador::placeholder { color: var(--faint); }
 
-  .fila-filtros { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-
-  .label-filtro {
-    font-family: system-ui, sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
-    white-space: nowrap;
+  /* Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 3rem;
+    align-items: start;
+    padding-top: 0.5rem;
+  }
+  @media (max-width: 700px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
   }
 
-  .filtros-tipo, .filtros-etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  /* Sidebar */
+  .sidebar { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 1rem; }
 
-  .filtro, .filtro-tipo {
+  .bloque {
     background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: system-ui, sans-serif;
-    font-size: 0.8rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    cursor: pointer;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
   }
-  .filtro:hover, .filtro.activo,
-  .filtro-tipo:hover, .filtro-tipo.activo {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
+
+  .bloque-titulo {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--faint);
+    margin-bottom: 1rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--faint);
+    margin-top: 3px;
+  }
+
+  .autor-lista { list-style: none; }
+
+  .autor-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .autor-fila:last-child { border-bottom: none; }
+
+  .autor-nombre { color: var(--text); text-decoration: none; }
+  .autor-nombre:hover { text-decoration: underline; }
+  .autor-count { font-size: 10px; color: var(--faint); letter-spacing: 0.08em; }
+
+  .btn-nueva {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: var(--text);
+    color: var(--surface);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-nueva:hover { opacity: 0.75; }
+
+  .vacio {
+    font-size: 12px;
+    color: var(--faint);
+    padding: 3rem 0;
+    text-align: center;
+    letter-spacing: 0.08em;
   }
 </style>
 
 <script>
   const buscador = document.getElementById('buscador') as HTMLInputElement;
-  const lista = document.getElementById('lista')!;
-  const sinResultados = document.getElementById('sin-resultados')!;
-  const citas = Array.from(lista.querySelectorAll<HTMLElement>('.cita'));
-  const botones = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtro'));
-  const botonesTipo = Array.from(document.querySelectorAll<HTMLButtonElement>('.filtro-tipo'));
+  const lista    = document.getElementById('lista')!;
+  const vacio    = document.getElementById('sin-resultados')!;
+  const entradas = Array.from(lista.querySelectorAll<HTMLElement>('.entrada'));
+  const tags     = Array.from(document.querySelectorAll<HTMLButtonElement>('.tag'));
 
+  let tipoActivo     = '';
   let etiquetaActiva = '';
-  let tipoActivo = '';
 
   function filtrar() {
     const q = buscador.value.toLowerCase().trim();
     let visibles = 0;
 
-    for (const cita of citas) {
-      const coincideTexto = !q
-        || cita.dataset.texto!.includes(q)
-        || cita.dataset.libro!.includes(q)
-        || cita.dataset.autor!.includes(q)
-        || cita.dataset.etiquetas!.includes(q)
-        || cita.dataset.tipo!.includes(q);
+    for (const e of entradas) {
+      const textoOk = !q
+        || e.dataset.texto!.includes(q)
+        || e.dataset.libro!.includes(q)
+        || e.dataset.autor!.includes(q)
+        || e.dataset.etiquetas!.includes(q);
 
-      const coincideEtiqueta = !etiquetaActiva
-        || cita.dataset.etiquetas!.split(' ').includes(etiquetaActiva);
+      const tipoOk     = !tipoActivo     || e.dataset.tipo! === tipoActivo;
+      const etiquetaOk = !etiquetaActiva || e.dataset.etiquetas!.split(' ').includes(etiquetaActiva);
 
-      const coincideTipo = !tipoActivo
-        || cita.dataset.tipo! === tipoActivo;
-
-      const visible = coincideTexto && coincideEtiqueta && coincideTipo;
-      cita.style.display = visible ? '' : 'none';
-      if (visible) visibles++;
+      const ok = textoOk && tipoOk && etiquetaOk;
+      e.style.display = ok ? '' : 'none';
+      if (ok) visibles++;
     }
-
-    sinResultados.style.display = visibles === 0 ? '' : 'none';
+    vacio.style.display = visibles === 0 ? '' : 'none';
   }
 
   buscador.addEventListener('input', filtrar);
 
-  for (const btn of botones) {
+  for (const btn of tags) {
     btn.addEventListener('click', () => {
-      etiquetaActiva = btn.dataset.etiqueta ?? '';
-      botones.forEach(b => b.classList.toggle('activo', b === btn));
-      filtrar();
-    });
-  }
-
-  for (const btn of botonesTipo) {
-    btn.addEventListener('click', () => {
-      tipoActivo = btn.dataset.tipo ?? '';
-      botonesTipo.forEach(b => b.classList.toggle('activo', b === btn));
+      if ('tipo' in btn.dataset) {
+        tipoActivo = btn.dataset.tipo ?? '';
+        tags.filter(b => 'tipo' in b.dataset).forEach(b => b.classList.toggle('activo', b === btn));
+      } else {
+        const val = btn.dataset.etiqueta ?? '';
+        if (etiquetaActiva === val) {
+          etiquetaActiva = '';
+          btn.classList.remove('activo');
+        } else {
+          etiquetaActiva = val;
+          tags.filter(b => 'etiqueta' in b.dataset).forEach(b => b.classList.remove('activo'));
+          btn.classList.add('activo');
+        }
+      }
       filtrar();
     });
   }

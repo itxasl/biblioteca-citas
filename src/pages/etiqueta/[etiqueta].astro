@@ -17,12 +17,14 @@ const todasLasCitas = await getCollection('citas');
 const citas = todasLasCitas
   .filter(c => c.data.etiquetas.map(e => e.toLowerCase()).includes(etiqueta.toLowerCase()))
   .sort((a, b) => (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0));
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Layout title={`#${etiqueta} · Edoze gauza`}>
   <div class="cabecera">
-    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>← Todas las citas</a></p>
-    <h1>#{etiqueta}</h1>
-    <p class="conteo">{citas.length} cita{citas.length !== 1 ? 's' : ''}</p>
+    <a href={base} class="back">← TODAS</a>
+    <h1 class="titulo">{etiqueta}</h1>
+    <div class="sub">{citas.length} entrada{citas.length !== 1 ? 's' : ''}</div>
   </div>
 
   {citas.map(cita => (
@@ -40,8 +42,14 @@ const citas = todasLasCitas
 
 <style>
   .cabecera { margin-bottom: 2rem; }
-  .breadcrumb { font-family: system-ui, sans-serif; font-size: 0.85rem; margin-bottom: 0.75rem; }
-  .breadcrumb a { color: var(--accent); text-decoration: none; }
-  h1 { font-size: 1.8rem; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
-  .conteo { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  .back { font-size: 10px; letter-spacing: 0.18em; color: var(--faint); text-decoration: none; display: block; margin-bottom: 0.75rem; }
+  .back:hover { color: var(--text); }
+  .titulo {
+    font-family: 'EB Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    
+    margin-bottom: 0.3rem;
+  }
+  .sub { font-size: 11px; letter-spacing: 0.06em; color: var(--muted); }
 </style>
