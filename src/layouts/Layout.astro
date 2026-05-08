@@ -2,7 +2,7 @@
 interface Props {
   title?: string;
 }
-const { title = 'Mis citas' } = Astro.props;
+const { title = 'Edoze gauza' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
@@ -88,7 +88,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 </head>
 <body>
   <header>
-    <a class="logo" href={base}>📖 Mis citas</a>
+    <a class="logo" href={base}>📖 Edoze gauza</a>
     <nav>
       <a href={base}>Todas</a>
       <a href={`${base}libros`}>Libros</a>

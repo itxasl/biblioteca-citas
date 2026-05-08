@@ -11,9 +11,9 @@ const citas = todasLasCitas.sort((a, b) =>
 const todasEtiquetas = [...new Set(citas.flatMap(c => c.data.etiquetas))].sort();
 const todosTipos = [...new Set(citas.map(c => c.data.tipo))].sort();
 ---
-<Layout title="Mis citas">
+<Layout title="Edoze gauza">
   <div class="cabecera">
-    <h1>Mis citas</h1>
+    <h1>Edoze gauza</h1>
     <p class="conteo">{citas.length} cita{citas.length !== 1 ? 's' : ''}</p>
   </div>
 
