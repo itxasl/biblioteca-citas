@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Nada es verdad"
 autor: "Veronica Raimo"
 etiquetas: ["raimo veronica"]

@@ -1,0 +1,123 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+const base  = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const next  = Astro.url.searchParams.get('next') ?? base;
+const error = Astro.url.searchParams.get('error');
+---
+<Layout title="Acceder · Edoze gauza">
+  <div class="login-wrap">
+    <div class="login-card">
+      <p class="eyebrow">ACCEDER</p>
+      <h1 class="titulo">Edoze gauza</h1>
+
+      {error && (
+        <div class="alerta-error" role="alert">
+          Contraseña incorrecta. Inténtalo de nuevo.
+        </div>
+      )}
+
+      <form method="POST" action={`${base}api/auth/login`}>
+        <input type="hidden" name="next" value={next} />
+        <div class="campo">
+          <label for="password">CONTRASEÑA</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autofocus
+            autocomplete="current-password"
+            placeholder="••••••••"
+          />
+        </div>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .login-wrap {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--sp-12);
+  }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-10);
+    width: 100%;
+    max-width: 360px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    margin-bottom: var(--sp-2);
+  }
+
+  .titulo {
+    font-family: 'EB Garamond', serif;
+    font-size: var(--text-lg);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: var(--sp-8);
+  }
+
+  .alerta-error {
+    font-size: var(--text-sm);
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    border-radius: var(--radius-md);
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-5);
+  }
+
+  form { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+  .campo { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+  label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    color: var(--faint);
+  }
+
+  input[type="password"] {
+    font-family: 'DM Mono', monospace;
+    font-size: var(--text-base);
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3) var(--sp-4);
+    color: var(--text);
+    outline: none;
+    width: 100%;
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    letter-spacing: 0.15em;
+  }
+  input[type="password"]:focus {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 18%, transparent);
+  }
+
+  .btn-primary {
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--text);
+    color: var(--surface);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'DM Mono', monospace;
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: opacity var(--dur-fast) var(--ease);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.78; }
+</style>

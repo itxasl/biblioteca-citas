@@ -1,9 +1,10 @@
 ---
-tipo: libro
-libro: "Traducción de María Belmonte. Acantilado"
+tipo: fragmento
+libro: "El país donde florece el limonero. La historia de Italia y sus cítricos"
 autor: "Helena Anttle"
-etiquetas: ["anttle helena", "frag", "galileo", "naranja"]
-fecha: 2024-02-11
+etiquetas: ["galileo", "naranja", "cítricos", "italia"]
+portada: "https://m.media-amazon.com/images/I/412oWK2VWCL._SY445_SX342_ML2_.jpg"
+fecha: 2026-05-30
 ---
 
 «Cuando Galileo escribió Diálogos sobre los dos máximos sistemas del mundo, el libro que le llevaría a ser acusado de herejía en 1632, utilizó las naranjas para ilustrar lo absurdo de los diferentes valores que atribuimos a los objetos que nos rodean:

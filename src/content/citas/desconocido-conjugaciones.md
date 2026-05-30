@@ -1,9 +1,8 @@
 ---
 tipo: poema
 libro: "Conjugaciones"
-autor: "Desconocido"
-etiquetas: ["benedetti mario", "poesía"]
-fecha: 2024-02-16
+autor: "Mario Benedetti"
+fecha: 2026-05-30
 ---
 
 Cómo quisiera fotografiar
@@ -15,4 +14,3 @@ para poder  hojearlo
 lenta  morosamente
 en un manso remanso
 del pasado
-Mario Benedetti

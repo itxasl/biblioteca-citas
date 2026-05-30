@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Montevideo"
 autor: "Enrique Vila-Matas"
 etiquetas: ["cirlot juan eduardo", "islandia", "leyendas", "vila-matas enrique"]

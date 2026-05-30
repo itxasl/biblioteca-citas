@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Intermezzo"
 autor: "Sally Rooney"
 etiquetas: ["endings", "final", "rooney sally"]

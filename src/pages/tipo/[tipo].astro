@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CitaCard from '../../components/CitaCard.astro';
+
+// Mapeo URL slug → valor real del campo tipo
+const TIPOS: Record<string, string> = {
+  fragmentos: 'fragmento',
+  citas:      'cita',
+  poemas:     'poema',
+  musica:     'canción',
+  vinetas:    'viñeta',
+  posts:      'post',
+};
+
+const LABELS: Record<string, string> = {
+  fragmentos: 'Fragmentos',
+  citas:      'Citas',
+  poemas:     'Poemas',
+  musica:     'Música',
+  vinetas:    'Viñetas',
+  posts:      'Posts',
+};
+
+export async function getStaticPaths() {
+  return ['fragmentos', 'citas', 'poemas', 'musica', 'vinetas', 'posts'].map(slug => ({ params: { tipo: slug } }));
+}
+
+const { tipo: tipoSlug } = Astro.params;
+const tipoValor = TIPOS[tipoSlug] ?? tipoSlug;
+const label     = LABELS[tipoSlug] ?? tipoSlug;
+
+const todas = await getCollection('citas');
+const citas = todas
+  .filter(c => c.data.tipo === tipoValor)
+  .sort((a, b) => (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0));
+
+
+---
+<Layout title={`${label} · Edoze gauza`}>
+  <header class="page-header">
+    <p class="page-eyebrow">{tipoValor.toUpperCase()}</p>
+    <h1 class="page-title">{label}</h1>
+    <p class="page-sub">{citas.length} entrada{citas.length !== 1 ? 's' : ''}</p>
+  </header>
+
+  {citas.length === 0 ? (
+    <p class="vacio">Todavía no hay entradas de este tipo.</p>
+  ) : citas.map(cita => (
+    <CitaCard
+      tipo={cita.data.tipo}
+      titulo={cita.data.titulo}
+      libro={cita.data.libro}
+      autor={cita.data.autor}
+      etiquetas={cita.data.etiquetas}
+      pagina={cita.data.pagina}
+      texto={cita.body.trim()}
+      slug={cita.slug}
+      imagen={cita.data.imagen}
+      video={cita.data.video}
+    />
+  ))}
+</Layout>
+
+<style>
+  .page-header  { margin-bottom: var(--sp-8); }
+  .page-eyebrow { font-size: var(--text-xs); letter-spacing: 0.18em; color: var(--faint); margin-bottom: var(--sp-2); }
+  .page-title   { font-family: 'EB Garamond', serif; font-size: var(--text-lg); font-weight: 400; margin-bottom: var(--sp-1); }
+  .page-sub     { font-size: var(--text-sm); color: var(--muted); }
+  .vacio        { font-size: var(--text-base); color: var(--faint); padding: var(--sp-12) 0; text-align: center; font-family: 'EB Garamond', serif; }
+</style>

@@ -32,12 +32,15 @@ function nombreArchivo(autor, titulo) {
 
 async function elegirTipo() {
   while (true) {
-    const resp = (await ask('Tipo [1=libro, 2=poema, 3=canción] (Enter = libro): ')).trim();
-    if (resp === '' || resp === '1') return 'libro';
-    if (resp === '2') return 'poema';
-    if (resp === '3') return 'canción';
-    if (['libro', 'poema', 'canción'].includes(resp.toLowerCase())) return resp.toLowerCase();
-    console.log('  Escribe 1, 2 o 3.');
+    const resp = (await ask('Tipo [1=fragmento, 2=cita, 3=poema, 4=canción, 5=viñeta, 6=post] (Enter = fragmento): ')).trim();
+    if (resp === '' || resp === '1') return 'fragmento';
+    if (resp === '2') return 'cita';
+    if (resp === '3') return 'poema';
+    if (resp === '4') return 'canción';
+    if (resp === '5') return 'viñeta';
+    if (resp === '6') return 'post';
+    if (['fragmento', 'cita', 'poema', 'canción', 'viñeta', 'post'].includes(resp.toLowerCase())) return resp.toLowerCase();
+    console.log('  Escribe un número del 1 al 6.');
   }
 }
 
@@ -45,7 +48,7 @@ console.log('\n📖 Nueva cita\n');
 
 const tipo = await elegirTipo();
 
-const labeles = { libro: 'Libro', poema: 'Colección / poemario', 'canción': 'Álbum o canción' };
+const labeles = { fragmento: 'Libro / obra', cita: 'Obra (opcional)', poema: 'Poemario (opcional)', 'canción': 'Álbum o canción', 'viñeta': 'Publicación / obra', post: 'Fuente (red social, blog…)' };
 const titulo = (await ask(`${labeles[tipo] ?? 'Obra'}: `)).trim();
 const autor = (await ask('Autor / artista: ')).trim();
 

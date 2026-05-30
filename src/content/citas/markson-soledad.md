@@ -1,9 +1,10 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "La soledad del lector"
 autor: "David Markson"
 etiquetas: ["brahms", "cézanne paul", "defoe daniel", "frost robert", "manet édouard"]
-fecha: 2024-02-20
+portada: "https://m.media-amazon.com/images/I/91JlvZ9ZWIL._SL1500_.jpg"
+fecha: 2026-05-30
 ---
 
 «Una vez, en la cena, con gran delicadeza Brahms le dijo a Tchaikovsky que no le gustaba su trabajo. Con igual delicadeza Tchaikovsky le dijo a Brahms que a él no le gustaba el suyo.»

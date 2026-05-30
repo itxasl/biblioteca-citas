@@ -1,18 +1,20 @@
 ---
 tipo: poema
+titulo: "Ignorance"
 libro: "Ignorancia"
 autor: "Philip Larkin"
 etiquetas: ["poesía"]
-fecha: 2024-02-16
+fecha: 2026-05-30
 ---
 
-View this post on Instagram            A post shared by Jot Down Magazine (@jotdownmagazine)
 «Qué raro no saber nada, nunca estar seguro
 de qué es cierto o acertado o real,
 y verse obligado a puntualizar O eso creo,
 o Bueno, eso parece:
 seguro que alguien lo sabe.»
+
 Philip Larkin.
+
 “Strange to know nothing, never to be sure
 Of what is true or right or real,
 But forced to qualify or so I feel,

@@ -1,9 +1,9 @@
 ---
-tipo: libro
-libro: "Al dente"
-autor: "Desconocido"
+tipo: post
+libro: "Instagram"
+autor: "Nicola Poltronieri"
 etiquetas: ["cocina", "pasta"]
-fecha: 2024-02-16
+fecha: 2026-05-30
 ---
 
 View this post on Instagram            A post shared by Nicola Poltronieri (@nicolapoltronieri)

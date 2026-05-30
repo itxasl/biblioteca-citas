@@ -1,9 +1,9 @@
 ---
-tipo: libro
-libro: "Llego el otoño"
-autor: "César Sánchez."
-etiquetas: ["haiku", "sánchez césar"]
-fecha: 2024-02-16
+tipo: poema
+libro: "Desconocido"
+autor: "César Sánchez"
+etiquetas: ["haiku"]
+fecha: 2026-05-30
 ---
 
 Llego el otoño

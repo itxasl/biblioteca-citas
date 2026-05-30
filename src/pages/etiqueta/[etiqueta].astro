@@ -4,52 +4,51 @@ import Layout from '../../layouts/Layout.astro';
 import CitaCard from '../../components/CitaCard.astro';
 
 export async function getStaticPaths() {
-  const citas = await getCollection('citas');
+  const citas     = await getCollection('citas');
   const etiquetas = [...new Set(citas.flatMap(c => c.data.etiquetas))];
   return etiquetas.map(etiqueta => ({
     params: { etiqueta: etiqueta.toLowerCase() },
-    props: { etiqueta },
+    props:  { etiqueta },
   }));
 }
 
-const { etiqueta } = Astro.props;
+const { etiqueta }  = Astro.props;
 const todasLasCitas = await getCollection('citas');
-const citas = todasLasCitas
+const citas         = todasLasCitas
   .filter(c => c.data.etiquetas.map(e => e.toLowerCase()).includes(etiqueta.toLowerCase()))
   .sort((a, b) => (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0));
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Layout title={`#${etiqueta} · Edoze gauza`}>
-  <div class="cabecera">
-    <a href={base} class="back">← TODAS</a>
-    <h1 class="titulo">{etiqueta}</h1>
-    <div class="sub">{citas.length} entrada{citas.length !== 1 ? 's' : ''}</div>
-  </div>
+<Layout title={`${etiqueta} · Edoze gauza`}>
+  <header class="page-header">
+    <a href={base} class="back">← Todas</a>
+    <p class="page-eyebrow">ETIQUETA</p>
+    <h1 class="page-title">{etiqueta}</h1>
+    <p class="page-sub">{citas.length} entrada{citas.length !== 1 ? 's' : ''}</p>
+  </header>
 
   {citas.map(cita => (
     <CitaCard
       tipo={cita.data.tipo}
+      titulo={cita.data.titulo}
       libro={cita.data.libro}
       autor={cita.data.autor}
       etiquetas={cita.data.etiquetas}
       pagina={cita.data.pagina}
       texto={cita.body.trim()}
       slug={cita.slug}
+          imagen={cita.data.imagen}
+          video={cita.data.video}
     />
   ))}
 </Layout>
 
 <style>
-  .cabecera { margin-bottom: 2rem; }
-  .back { font-size: 10px; letter-spacing: 0.18em; color: var(--faint); text-decoration: none; display: block; margin-bottom: 0.75rem; }
-  .back:hover { color: var(--text); }
-  .titulo {
-    font-family: 'EB Garamond', serif;
-    font-size: 32px;
-    font-weight: 300;
-    
-    margin-bottom: 0.3rem;
-  }
-  .sub { font-size: 11px; letter-spacing: 0.06em; color: var(--muted); }
+  .page-header  { margin-bottom: var(--sp-8); }
+  .back         { font-size: var(--text-xs); letter-spacing: 0.12em; color: var(--faint); text-decoration: none; display: inline-block; margin-bottom: var(--sp-4); transition: color var(--dur-fast) var(--ease); }
+  .back:hover   { color: var(--accent); }
+  .page-eyebrow { font-size: var(--text-xs); letter-spacing: 0.18em; color: var(--faint); margin-bottom: var(--sp-2); }
+  .page-title   { font-family: 'EB Garamond', serif; font-size: var(--text-lg); font-weight: 400; margin-bottom: var(--sp-1); }
+  .page-sub     { font-size: var(--text-sm); color: var(--muted); }
 </style>

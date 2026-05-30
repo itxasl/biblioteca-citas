@@ -1,10 +1,10 @@
 ---
-tipo: libro
+tipo: cita
 libro: "Meditaciones"
 autor: "Marco Aurelio"
-pagina: 42
 etiquetas: ["estoicismo", "presente", "filosofía"]
-fecha: 2024-01-20
+portada: "https://m.media-amazon.com/images/I/71GcLTy5mlL._SL1500_.jpg"
+fecha: 2026-05-30
 ---
 
-No pierdas más tiempo discutiendo cómo debería ser un hombre bueno. Sé uno.
+"No pierdas más tiempo discutiendo cómo debería ser un hombre bueno. Sé uno."

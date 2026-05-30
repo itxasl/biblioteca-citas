@@ -1,10 +1,10 @@
 ---
-tipo: libro
-libro: "Certezas"
-autor: "Desconocido"
+tipo: fragmento
+libro: "La educación del estoico"
+autor: "Fernando Pessoa"
 etiquetas: ["pessoa fernando"]
-fecha: 2024-02-16
+portada: "https://www.acantilado.es/wp-content/uploads/la-educacion-del-estoico.jpg"
+fecha: 2026-05-30
 ---
 
 «Si tuve certezas siempre recuerdo que todos los locos las tuvieron mayores.»
-Fernando Pessoa, La educación del estoico.

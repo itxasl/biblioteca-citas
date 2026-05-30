@@ -1,8 +1,9 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Intermezzo"
 autor: "Sally Rooney"
 etiquetas: ["ajedrez", "fragmentos", "disculpa"]
+portada: "https://m.media-amazon.com/images/I/71HMRBlIEDL._SL1500_.jpg"
 fecha: 2026-05-30
 ---
 

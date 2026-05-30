@@ -11,5 +11,8 @@
   "dependencies": {
     "@astrojs/node": "^8.3.4",
     "astro": "^4.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1"
   }
 }

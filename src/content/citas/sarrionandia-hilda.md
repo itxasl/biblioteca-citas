@@ -1,9 +1,10 @@
 ---
-tipo: libro
+tipo: poema
 libro: "Hilda dago poesia?"
 autor: "Joseba Sarrionandia"
 etiquetas: ["poesía", "sarrionandia joseaba"]
-fecha: 2024-03-14
+portada: "https://imagessl5.casadellibro.com/a/l/t5/85/9788476819685.jpg"
+fecha: 2026-05-30
 ---
 
 Litezkeen gauzarik ederrenak

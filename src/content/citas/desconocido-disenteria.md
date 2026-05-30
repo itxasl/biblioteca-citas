@@ -1,8 +1,9 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Todos nuestros ayeres"
 autor: "Natalia Ginzburg"
 etiquetas: ["disentería", "italia", "verano", "niños"]
+portada: "https://m.media-amazon.com/images/I/41aZoZWrbzL._SY445_SX342_ML2_.jpg"
 fecha: 2026-05-30
 ---
 

@@ -5,70 +5,194 @@ import { slugLibro } from '../utils';
 
 const citas = await getCollection('citas');
 
-const librosMap = new Map<string, { autor: string; count: number; slug: string }>();
-for (const cita of citas) {
-  const key = cita.data.libro;
+const librosMap = new Map<string, { autor: string; count: number; slug: string; tipo: string; portada?: string }>();
+for (const cita of citas.filter(c => !!c.data.libro)) {
+  const key  = cita.data.libro as string;
   const prev = librosMap.get(key);
+  const portada = prev?.portada ?? cita.data.portada;
   librosMap.set(key, {
-    autor: cita.data.autor,
-    count: (prev?.count ?? 0) + 1,
-    slug: slugLibro(key),
+    autor:   cita.data.autor,
+    count:   (prev?.count ?? 0) + 1,
+    slug:    slugLibro(key),
+    tipo:    cita.data.tipo,
+    portada,
   });
 }
 
 const libros = [...librosMap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+
+const lomos = [
+  '#6B6FA8','#5E8C6A','#A0604A','#7A6E9A','#4A7A8A',
+  '#8A6B3A','#6B8A6B','#8A5A6B','#5A6B8A','#8A7A4A',
+];
+
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Layout title="Libros · Edoze gauza">
-  <div class="cabecera">
-    <div class="label">LIBROS</div>
-    <div class="conteo">{libros.length} obra{libros.length !== 1 ? 's' : ''}</div>
-  </div>
+  <header class="page-header">
+    <p class="page-eyebrow">LIBROS</p>
+    <h1 class="page-title">Biblioteca</h1>
+    <p class="page-sub">{libros.length} obra{libros.length !== 1 ? 's' : ''}</p>
+  </header>
 
-  <ul class="lista">
-    {libros.map(([titulo, { autor, count, slug }]) => (
-      <li>
-        <a href={`${base}libro/${slug}`} class="fila">
-          <span class="titulo">{titulo}</span>
-          <span class="autor">{autor}</span>
-          <span class="badge">{count}</span>
-        </a>
-      </li>
-    ))}
+  <ul class="grid" role="list">
+    {libros.map(([titulo, { autor, count, slug, tipo, portada }], i) => {
+      const lomo = lomos[i % lomos.length];
+      return (
+        <li>
+          <a href={`${base}libro/${slug}`} class="libro-card" style={`--lomo: ${lomo}`}>
+            <div class="lomo" aria-hidden="true"></div>
+
+            {portada ? (
+              <div class="portada portada-img">
+                <img src={portada} alt={`Portada de ${titulo}`} loading="lazy" />
+                <div class="portada-overlay">
+                  <p class="libro-titulo-overlay">{titulo}</p>
+                  <p class="libro-autor-overlay">{autor}</p>
+                </div>
+              </div>
+            ) : (
+              <div class="portada">
+                <div class="portada-contenido">
+                  <p class="libro-tipo">{tipo}</p>
+                  <h2 class="libro-titulo">{titulo}</h2>
+                  <p class="libro-autor">{autor}</p>
+                </div>
+                <div class="libro-footer">
+                  <span class="libro-count">{count} entrada{count !== 1 ? 's' : ''}</span>
+                  <svg class="libro-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            )}
+
+            <div class="pages" aria-hidden="true"></div>
+          </a>
+        </li>
+      );
+    })}
   </ul>
 </Layout>
 
 <style>
-  .cabecera { margin-bottom: 2rem; display: flex; align-items: baseline; gap: 1rem; }
-  .label { font-size: 10px; letter-spacing: 0.2em; color: var(--faint); }
-  .conteo { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+  .page-header   { margin-bottom: var(--sp-8); }
+  .page-eyebrow  { font-size: var(--text-xs); letter-spacing: 0.18em; color: var(--faint); margin-bottom: var(--sp-2); }
+  .page-title    { font-family: 'EB Garamond', serif; font-size: var(--text-lg); font-weight: 400; margin-bottom: var(--sp-1); }
+  .page-sub      { font-size: var(--text-sm); color: var(--muted); }
 
-  .lista { list-style: none; }
+  .grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--sp-6);
+  }
 
-  .fila {
+  /* ── Card ── */
+  .libro-card {
     display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 0.5px solid var(--border);
+    height: 260px;
     text-decoration: none;
     color: var(--text);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm), 4px 4px 0 0 rgba(0,0,0,0.06);
+    transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
   }
-  .fila:hover .titulo { color: var(--muted); }
+  .libro-card:hover {
+    transform: translateY(-4px) translateX(-2px);
+    box-shadow: var(--shadow-md), 6px 8px 0 0 rgba(0,0,0,0.09);
+  }
 
-  .titulo {
-    font-family: 'EB Garamond', serif;
-    font-size: 18px;
-    font-weight: 300;
-    
-    flex: 1;
+  /* ── Lomo ── */
+  .lomo {
+    width: 14px;
+    flex-shrink: 0;
+    background: var(--lomo);
+    position: relative;
   }
-  .autor { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-  .badge {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--faint);
-    margin-left: auto;
-    white-space: nowrap;
+  .lomo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.14), transparent);
+  }
+
+  /* ── Portada sin imagen ── */
+  .portada {
+    flex: 1;
+    background: var(--surface);
+    padding: var(--sp-5) var(--sp-4) var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .portada::before {
+    content: '❝';
+    position: absolute;
+    bottom: var(--sp-10);
+    right: var(--sp-3);
+    font-size: 56px;
+    line-height: 1;
+    color: var(--lomo);
+    opacity: 0.06;
+    font-family: 'EB Garamond', serif;
+    pointer-events: none;
+  }
+
+  /* ── Portada con imagen ── */
+  .portada-img {
+    padding: 0;
+    position: relative;
+  }
+  .portada-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .portada-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 50%, transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--sp-4);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease);
+  }
+  .libro-card:hover .portada-overlay { opacity: 1; }
+  .libro-titulo-overlay { font-family: 'EB Garamond', serif; font-size: 0.95rem; color: #fff; line-height: 1.3; }
+  .libro-autor-overlay  { font-size: var(--text-xs); color: rgba(255,255,255,0.75); margin-top: var(--sp-1); }
+
+  .portada-contenido { flex: 1; }
+  .libro-tipo   { font-size: var(--text-2xs); letter-spacing: 0.2em; color: var(--lomo); text-transform: uppercase; margin-bottom: var(--sp-3); font-family: 'DM Mono', monospace; }
+  .libro-titulo { font-family: 'EB Garamond', serif; font-size: 1.1rem; font-weight: 400; line-height: 1.35; margin-bottom: var(--sp-3); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .libro-autor  { font-size: var(--text-xs); color: var(--muted); font-family: 'DM Mono', monospace; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .libro-footer { display: flex; align-items: center; justify-content: space-between; padding-top: var(--sp-3); border-top: 1px solid var(--border); }
+  .libro-count  { font-size: var(--text-2xs); letter-spacing: 0.1em; color: var(--faint); font-family: 'DM Mono', monospace; text-transform: uppercase; }
+  .libro-arrow  { color: var(--border2); transition: color var(--dur-fast) var(--ease), transform var(--dur-base) var(--ease); }
+  .libro-card:hover .libro-arrow { color: var(--lomo); transform: translateX(3px); }
+
+  /* ── Páginas ── */
+  .pages {
+    width: 5px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(to bottom, #f0ede7 0 2px, #e8e3da 2px 3px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+    .libro-card { height: 220px; }
   }
 </style>

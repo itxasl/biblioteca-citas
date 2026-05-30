@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Principio, medio, fin"
 autor: "Luiselli, Valeria"
 pagina: 90
@@ -19,4 +19,4 @@ Te bajóla regla por primera vez en una alberca, ¿no?
 Sí.
 Pues sí, es verdad, me bajó a los catorce durante una carrera de relevos en la alberca.
 Pues por eso te gusta venir a nadar. Porque dejaste de sser niña adentro de una alberca.
-No sé si tenga razón o no con esa teoría. Pero lo que me queda claro es que las madres pensamos demasiado teleológicamente. Pensamos que lo que le damos a nuestras hijas es algo así como una estafeta en una carrera de relevos. Les pasamos lo que tenemos para que ellas continúen su camino solas, pero con más herramientas, y tal vez gracias a eso puedan tener mejoraes vidas, tomar mejores decisiones. NOs deslizamos con ellas bajo el agua, deslizamos el dedo índice bajo la línea de una frese leída en voz alta, les enseñamos los ritmos, las respiraciones, las palabras, las técnicas, para que luego sigan escribiendo su vida ellas mismas. Pero rara vez consideramos el proceso inverso. Mientras pensamos que les estamos enseñando a leer y escribir el mundo, nuestras hiajs nos están siempre, también, leyendo y reescribiendo a nosotras!"
+No sé si tenga razón o no con esa teoría. Pero lo que me queda claro es que las madres pensamos demasiado teleológicamente. Pensamos que lo que le damos a nuestras hijas es algo así como una estafeta en una carrera de relevos. Les pasamos lo que tenemos para que ellas continúen su camino solas, pero con más herramientas, y tal vez gracias a eso puedan tener mejoraes vidas, tomar mejores decisiones. NOs deslizamos con ellas bajo el agua, deslizamos el dedo índice bajo la línea de una frese leída en voz alta, les enseñamos los ritmos, las respiraciones, las palabras, las técnicas, para que luego sigan escribiendo su vida ellas mismas. Pero rara vez consideramos el proceso inverso. Mientras pensamos que les estamos enseñando a leer y escribir el mundo, nuestras hijas nos están siempre, también, leyendo y reescribiendo a nosotras"

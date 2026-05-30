@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Estupor y temblores"
 autor: "Amélie Nothomb"
 etiquetas: ["nothomb amelie"]

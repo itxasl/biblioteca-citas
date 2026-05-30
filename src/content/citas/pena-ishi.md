@@ -1,9 +1,9 @@
 ---
-tipo: libro
-libro: "Ishi"
+tipo: fragmento
+libro: "Tinta invisible"
 autor: "Javier Peña"
-etiquetas: ["peña javier"]
-fecha: 2025-12-06
+portada: "https://m.media-amazon.com/images/I/91WFCfLTV5L._SL1500_.jpg"
+fecha: 2026-05-30
 ---
 
 «Entre los yahi era tabú decir en alto el propio nombre y la única forma de conocer el nombre de otro era que una tercera persona lo mencionase. Pero como ya no quedaba nadie para nombrarlo, nunca se supo cómo se llamaba. Los periodistas, el personal del museo, los visistantes, todos se impacientaron con la obstinación del hombre. De alguna forma tendremos que llamarlo, ¿no?, dijeron.

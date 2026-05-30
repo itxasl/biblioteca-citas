@@ -1,10 +1,16 @@
 ---
+import { createHash } from 'crypto';
+
 interface Props {
   title?: string;
   wide?: boolean;
 }
 const { title = 'Edoze gauza', wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const COOKIE = 'eg_auth';
+const tokenEsperado = createHash('sha256').update(import.meta.env.AUTH_PASSWORD ?? '').digest('hex');
+const logueado = Astro.cookies.get(COOKIE)?.value === tokenEsperado;
 ---
 <!doctype html>
 <html lang="es">
@@ -14,88 +20,245 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #f0ede7;
-      --bg2:       #f7f5f1;
-      --surface:   #ffffff;
-      --border:    #e8e3da;
-      --border2:   #d4cfc6;
-      --text:      #1a1916;
-      --muted:     #6b6560;
-      --faint:     #9e9890;
-      --accent:    #7F77DD;
-      --radius:    4px;
-      --radius-lg: 8px;
+      /* ── Neutros cálidos ── */
+      --stone-50:  #faf9f6;
+      --stone-100: #f4f1eb;
+      --stone-200: #e8e3da;
+      --stone-300: #d4cfc6;
+      --stone-500: #7a756f;   /* contraste 4.6:1 sobre stone-50 */
+      --stone-700: #57524d;
+      --stone-900: #1a1916;
+
+      /* ── Acento índigo ── */
+      --indigo-50:  #eeedfb;
+      --indigo-400: #7b74d8;
+      --indigo-600: #5248b8;
+
+      /* ── Tipos de entrada ── */
+      --type-libro-bg:    #eeedfb;
+      --type-libro-fg:    #5248b8;
+      --type-poema-bg:    #e6f4ee;
+      --type-poema-fg:    #1e6b4a;
+      --type-cancion-bg:  #fef3e2;
+      --type-cancion-fg:  #8a5a0a;
+
+      /* ── Semánticos ── */
+      --bg:         var(--stone-50);
+      --bg2:        var(--stone-100);
+      --surface:    #ffffff;
+      --border:     var(--stone-200);
+      --border2:    var(--stone-300);
+      --text:       var(--stone-900);
+      --muted:      var(--stone-700);
+      --faint:      var(--stone-500);
+      --accent:     var(--indigo-600);
+      --focus-ring: var(--indigo-400);
+
+      /* ── Escala tipográfica (major third 1.25) ── */
+      --text-2xs: 0.625rem;   /* 10px — solo contadores internos  */
+      --text-xs:  0.75rem;    /* 12px — mínimo legible            */
+      --text-sm:  0.8125rem;  /* 13px — nav, meta                 */
+      --text-base:1rem;       /* 16px — cuerpo UI                 */
+      --text-md:  1.25rem;    /* 20px — citas lista               */
+      --text-lg:  1.75rem;    /* 28px — títulos página            */
+      --text-xl:  2.25rem;    /* 36px — hero quote                */
+
+      /* ── Espaciado (base 4px) ── */
+      --sp-1:  0.25rem;   /* 4px  */
+      --sp-2:  0.5rem;    /* 8px  */
+      --sp-3:  0.75rem;   /* 12px */
+      --sp-4:  1rem;      /* 16px */
+      --sp-5:  1.25rem;   /* 20px */
+      --sp-6:  1.5rem;    /* 24px */
+      --sp-8:  2rem;      /* 32px */
+      --sp-10: 2.5rem;    /* 40px */
+      --sp-12: 3rem;      /* 48px */
+
+      /* ── Radios ── */
+      --radius-sm: 3px;
+      --radius-md: 6px;
+      --radius-lg: 12px;
+
+      /* ── Sombras ── */
+      --shadow-sm: 0 1px 3px rgba(26,25,22,0.07);
+      --shadow-md: 0 4px 12px rgba(26,25,22,0.10);
+
+      /* ── Movimiento ── */
+      --dur-fast: 100ms;
+      --dur-base: 180ms;
+      --ease:     cubic-bezier(0.4, 0, 0.2, 1);
     }
+
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       font-family: 'DM Mono', monospace;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* ── Focus visible global ── */
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ── Header ── */
     header {
-      border-bottom: 0.5px solid var(--border2);
-      padding: 1.4rem 2rem;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--sp-8);
       background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    .logo {
-      font-family: 'EB Garamond', serif;
-      font-size: 22px;
-      font-weight: 300;
-      letter-spacing: 0.06em;
-      color: var(--text);
-      text-decoration: none;
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-4) 0;
+      border-bottom: 1px solid var(--border);
     }
-    .logo em {  color: var(--muted); }
 
-    nav { display: flex; gap: 1.75rem; align-items: center; }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-5);
+      padding: var(--sp-2) 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .header-nav::-webkit-scrollbar { display: none; }
 
-    nav a {
-      font-size: 11px;
-      letter-spacing: 0.14em;
+    .header-nav a {
+      font-size: var(--text-xs);
+      letter-spacing: 0.1em;
       color: var(--muted);
       text-decoration: none;
       text-transform: uppercase;
+      white-space: nowrap;
+      padding: var(--sp-1) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    }
+    .header-nav a:hover { color: var(--text); }
+    .header-nav a.activa { color: var(--text); border-bottom-color: var(--text); }
+
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      text-decoration: none;
+      transition: opacity var(--dur-fast) var(--ease);
+    }
+    .logo:hover { opacity: 0.7; }
+    .logo em { color: var(--muted); }
+
+    nav {
+      display: flex;
+      gap: var(--sp-6);
+      align-items: center;
+    }
+
+    nav a {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color var(--dur-fast) var(--ease);
+      padding: var(--sp-1) 0;
     }
     nav a:hover { color: var(--text); }
-    nav a.activa { color: var(--text); border-bottom: 1px solid var(--text); }
 
     nav a.nav-nueva {
       background: var(--text);
       color: var(--surface);
-      padding: 5px 12px;
-      border-radius: var(--radius);
-      letter-spacing: 0.12em;
+      padding: 5px var(--sp-3);
+      border-radius: var(--radius-md);
+      letter-spacing: 0.1em;
+      transition: opacity var(--dur-fast) var(--ease);
     }
-    nav a.nav-nueva:hover { opacity: 0.75; }
+    nav a.nav-nueva:hover { opacity: 0.75; color: var(--surface); }
 
-    .page-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2.5rem 2rem;
+    .nav-logout {
+      background: none;
+      border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      color: var(--faint);
+      cursor: pointer;
+      text-transform: uppercase;
+      padding: var(--sp-1) 0;
+      transition: color var(--dur-fast) var(--ease);
     }
-    .page-wrap.wide { max-width: 100%; }
+    .nav-logout:hover { color: var(--text); }
+
+    nav a.nav-login {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      color: var(--faint);
+      transition: color var(--dur-fast) var(--ease);
+    }
+    nav a.nav-login:hover { color: var(--text); }
+
+    /* ── Contenedor ── */
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--sp-10) var(--sp-8);
+    }
+    .page-wrap.wide {
+      max-width: 1400px;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 0 var(--sp-4); }
+      .page-wrap { padding: var(--sp-6) var(--sp-4); }
+      nav { gap: var(--sp-4); }
+    }
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href={base}>edoze <em>gauza</em></a>
-    <nav>
+    <div class="header-top">
+      <a class="logo" href={base}>edoze <em>gauza</em></a>
+      <nav>
+        {logueado && <a href={`${base}nueva`} class="nav-nueva">+ Nueva</a>}
+        {logueado && (
+          <form method="POST" action={`${base}api/auth/logout`} style="margin:0">
+            <button type="submit" class="nav-logout">Salir</button>
+          </form>
+        )}
+        {!logueado && <a href={`${base}login`} class="nav-login">Acceder</a>}
+      </nav>
+    </div>
+    <div class="header-nav" role="navigation" aria-label="Categorías">
       <a href={base}>Todas</a>
       <a href={`${base}libros`}>Libros</a>
+      <a href={`${base}tipo/fragmentos`}>Fragmentos</a>
+      <a href={`${base}tipo/citas`}>Citas</a>
+      <a href={`${base}tipo/poemas`}>Poemas</a>
+      <a href={`${base}tipo/musica`}>Música</a>
+      <a href={`${base}tipo/vinetas`}>Viñetas</a>
+      <a href={`${base}tipo/posts`}>Posts</a>
       <a href={`${base}autores`}>Autores</a>
-      <a href={`${base}nueva`} class="nav-nueva">+ Nueva</a>
-    </nav>
+    </div>
   </header>
   <div class={`page-wrap${wide ? ' wide' : ''}`}>
     <slot />

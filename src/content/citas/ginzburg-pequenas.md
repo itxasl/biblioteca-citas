@@ -1,9 +1,10 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Las pequeñas virtudes"
 autor: "Natalia Ginzburg"
 etiquetas: ["ginzburg natalia"]
-fecha: 2026-01-09
+portada: "https://m.media-amazon.com/images/I/71MN91wnYnL._SL1500_.jpg"
+fecha: 2026-05-30
 ---
 
 «La ciudad que amaba nuestro amigo sigue siendo la misma. Ha habido algún cambio, pero se trata de cambios menores: han puesto trolebuses, han hecho algún paso subterráneo. No hay cines nuevos. Siguen estando los antiguos, con los nombres de entonces: nombres que al repetirlos vuelven a despertar en nosotros la juventud y la infancia. Nosotros  ahora vivimos en otra parte, en otra ciudad muy distinta, y más grande. Si nos encontramos y hablamos de nuestra ciudad, lo hacemos sin pena por haberla dejado, y decimos que ahora ya no podríamos vivir allí. Pero cuando regresamos, nos basta on cruzar el vestíbulo de la estación y caminar por la niebla de las avenidas para sentirnos como en nuestra casa y sentir, al mismo tiempo, que nosotros ya no tenemos motivos para estar en nuestra casa, porque aquí, en nuestra casa, en nuestra ciudad, en la ciudad donde pasamos la juventud, ya quedan pocas cosas vivas, y nos recibe una multitud de recuerdos y de sombras.»

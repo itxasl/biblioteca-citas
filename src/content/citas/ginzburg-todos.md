@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Todos nuestros ayeres"
 autor: "Natalia Ginzburg"
 etiquetas: ["endings", "final", "ginzburg natalia"]

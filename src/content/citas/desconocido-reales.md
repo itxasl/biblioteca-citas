@@ -1,9 +1,8 @@
 ---
-tipo: libro
-libro: "Son reales"
-autor: "Desconocido"
-etiquetas: ["cita", "ginzburg natalia"]
-fecha: 2026-01-04
+tipo: fragmento
+libro: "Léxico familiar"
+autor: "Natalia Ginzburg"
+fecha: 2026-05-30
 ---
 
 «Todos los  lugares, hechos y personas que aparecen en este libro son reales. Nada es ficticio. Siempre que, debido a mi costumbre de novelista, inventaba algo, me sentía obligada a destruirlo.»
@@ -14,4 +13,3 @@ fecha: 2026-01-04
 «La posguerra fue una época en que todos creían ser poetas, y todos pensaban ser políticos. Después de tantos años en que pareció que el mundo había quedado enmudecido, petrificado, y en que la realidad había sido observada como desde el otro lado de un cristal, en una vítrea, cristalina y muda inmovilidad, todos imaginaron que se podría y se debía hacer poesía de todo.
 » Él entonces la miraba  con sus ojos verdes, nebulosos, inmóviles, desde la distancia de su real silencio».
 «Me acordare siempre, toda la vida, de la enorme tranquilidad que sentí aquella mañana al ver su figura, que para mí era tan familiar y conocida desde la infancia, después de haber pasado tantas horas de soledad y de miedo, horas en las que había pensado en los míos, que estaban lejos, en el Norte, y a los que no sabía si volvería a ver alguna vez. Y recordaré siempre su espalda inclinada recogiendo por las habitaciones nuestras ropas esparcidas y los zapatos de los niños, con un gesto de bondad humilde, compasivo y paciente.»
-Natalia Ginzburg, Léxico familiar.

@@ -1,9 +1,10 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Me acuerdo"
 autor: "Joe Brainard"
 etiquetas: ["brainard joe"]
-fecha: 2024-03-14
+portada: "https://m.media-amazon.com/images/I/41GerZoEjLL._SY445_SX342_ML2_.jpg"
+fecha: 2026-05-30
 ---
 
 «Me acuerdo de cuando la polio era la cosa más terrible del mundo. (…)

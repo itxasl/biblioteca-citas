@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Gente normal"
 autor: "Sally Rooney"
 etiquetas: ["rooney sally"]

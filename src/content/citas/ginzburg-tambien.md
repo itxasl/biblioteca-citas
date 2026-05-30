@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Y también"
 autor: "Natalia Ginzburg"
 etiquetas: ["ginzburg natalia"]

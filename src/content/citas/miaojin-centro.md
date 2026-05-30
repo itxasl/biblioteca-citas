@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Un centro"
 autor: "Qiu Miaojin"
 etiquetas: ["miaojin qiu"]

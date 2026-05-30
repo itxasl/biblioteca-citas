@@ -1,0 +1,401 @@
+---
+interface Props {
+  portada?: string;
+  imagen?:  string;
+  video?:   string;
+  tipo?:    string;
+}
+const { portada = '', imagen = '', video = '', tipo = 'libro' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<div class="media-section" id="media-section">
+  <div class="media-header" id="media-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="media-body">
+    <span class="media-label">MEDIA</span>
+    <span class="media-hint">portada, imagen, vídeo</span>
+    <svg class="media-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="media-body" id="media-body" hidden>
+
+    <!-- ── Portada del libro ── -->
+    <div class="media-bloque" id="bloque-portada" style={!['fragmento','cita','poema'].includes(tipo) ? 'display:none' : ''}>
+      <p class="media-bloque-titulo">PORTADA</p>
+      <div class="portada-buscar">
+        <button type="button" id="btn-buscar-portada" class="btn-buscar">Buscar portada automáticamente</button>
+        <span class="buscar-estado" id="estado-portada"></span>
+      </div>
+      <div class="campo-url">
+        <label for="portada">O pega una URL de imagen</label>
+        <input id="portada" name="portada" type="url" placeholder="https://…" value={portada} />
+      </div>
+      {portada && (
+        <div class="preview-portada" id="preview-portada">
+          <img src={portada} alt="Portada" id="img-portada" />
+        </div>
+      )}
+      {!portada && (
+        <div class="preview-portada" id="preview-portada" style="display:none">
+          <img src="" alt="Portada" id="img-portada" />
+        </div>
+      )}
+    </div>
+
+    <!-- ── Imagen de la entrada ── -->
+    <div class="media-bloque">
+      <p class="media-bloque-titulo">IMAGEN DE LA ENTRADA</p>
+      <div class="imagen-inputs">
+        <div class="campo-url">
+          <label for="imagen">URL de imagen</label>
+          <input id="imagen" name="imagen" type="url" placeholder="https://…" value={imagen} />
+        </div>
+        <div class="campo-separador"><span>o</span></div>
+        <div class="campo-upload">
+          <label for="imagen-file" class="upload-label">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2v8M5 5l3-3 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 11v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Subir archivo
+          </label>
+          <input id="imagen-file" type="file" accept="image/*" class="sr-only" />
+          <span id="upload-estado" class="upload-estado"></span>
+        </div>
+      </div>
+      <div class="preview-imagen" id="preview-imagen" style={imagen ? '' : 'display:none'}>
+        <img src={imagen || ''} alt="" id="img-entrada" />
+        <button type="button" class="preview-quitar" id="btn-quitar-imagen" aria-label="Quitar imagen">✕</button>
+      </div>
+    </div>
+
+    <!-- ── Vídeo embed ── -->
+    <div class="media-bloque">
+      <p class="media-bloque-titulo">VÍDEO</p>
+      <div class="campo-url">
+        <label for="video">URL de YouTube o Vimeo</label>
+        <input id="video" name="video" type="url" placeholder="https://youtube.com/watch?v=… o https://vimeo.com/…" value={video} />
+      </div>
+      <div class="preview-video" id="preview-video" style="display:none">
+        <iframe id="iframe-video" src="" title="Vídeo" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .media-section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .media-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--bg2);
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .media-header:hover { background: var(--border); }
+
+  .media-label { font-size: var(--text-xs); letter-spacing: 0.16em; color: var(--faint); }
+  .media-hint  { font-size: var(--text-xs); color: var(--faint); opacity: 0.7; }
+
+  .media-chevron {
+    margin-left: auto;
+    color: var(--faint);
+    transition: transform var(--dur-base) var(--ease);
+  }
+  .media-header[aria-expanded="true"] .media-chevron { transform: rotate(180deg); }
+
+  .media-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .media-bloque {
+    padding: var(--sp-5) var(--sp-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .media-bloque-titulo {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.18em;
+    color: var(--faint);
+  }
+
+  label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    color: var(--faint);
+  }
+
+  input[type="url"] {
+    font-family: 'DM Mono', monospace;
+    font-size: var(--text-xs);
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-md);
+    padding: var(--sp-2) var(--sp-3);
+    color: var(--text);
+    outline: none;
+    width: 100%;
+    transition: border-color var(--dur-fast) var(--ease);
+  }
+  input[type="url"]:focus { border-color: var(--focus-ring); }
+
+  .campo-url { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+  /* Portada */
+  .portada-buscar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+
+  .btn-buscar {
+    font-family: 'DM Mono', monospace;
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+  }
+  .btn-buscar:hover { border-color: var(--accent); color: var(--accent); }
+
+  .buscar-estado { font-size: var(--text-xs); color: var(--faint); }
+
+  .preview-portada {
+    width: 100px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .preview-portada img { display: block; width: 100%; height: auto; }
+
+  /* Imagen de entrada */
+  .imagen-inputs { display: flex; align-items: flex-end; gap: var(--sp-3); flex-wrap: wrap; }
+  .imagen-inputs .campo-url { flex: 1; min-width: 200px; }
+
+  .campo-separador {
+    font-size: var(--text-xs);
+    color: var(--faint);
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: 'DM Mono', monospace;
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    white-space: nowrap;
+  }
+  .upload-label:hover { border-color: var(--accent); color: var(--accent); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  .campo-upload { display: flex; align-items: center; gap: var(--sp-2); padding-bottom: 1px; }
+  .upload-estado { font-size: var(--text-xs); color: var(--faint); }
+
+  .preview-imagen {
+    position: relative;
+    max-width: 280px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .preview-imagen img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: cover; }
+
+  .preview-quitar {
+    position: absolute;
+    top: var(--sp-2);
+    right: var(--sp-2);
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .preview-quitar:hover { background: rgba(0,0,0,0.8); }
+
+  /* Video */
+  .preview-video {
+    aspect-ratio: 16/9;
+    max-width: 400px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--stone-900);
+  }
+  .preview-video iframe { width: 100%; height: 100%; border: none; }
+</style>
+
+<script define:vars={{ base }}>
+  // ── Toggle sección ──
+  const header = document.getElementById('media-toggle');
+  const body   = document.getElementById('media-body');
+  header.addEventListener('click', () => {
+    const open = header.getAttribute('aria-expanded') === 'true';
+    header.setAttribute('aria-expanded', String(!open));
+    body.hidden = open;
+  });
+  header.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); } });
+
+  // Abre si ya hay datos
+  const portadaVal = document.getElementById('portada').value;
+  const imagenVal  = document.getElementById('imagen').value;
+  const videoVal   = document.getElementById('video').value;
+  if (portadaVal || imagenVal || videoVal) {
+    header.setAttribute('aria-expanded', 'true');
+    body.hidden = false;
+  }
+
+  // ── Búsqueda de portada (Google Books API) ──
+  async function buscarPortada() {
+    const titulo = document.getElementById('titulo')?.value?.trim()
+      || document.getElementById('titulo')?.getAttribute('value') || '';
+    const autor  = document.getElementById('autor')?.value?.trim()
+      || document.getElementById('autor')?.getAttribute('value') || '';
+    if (!titulo) { document.getElementById('estado-portada').textContent = 'Escribe primero el título.'; return; }
+
+    document.getElementById('estado-portada').textContent = 'Buscando…';
+    document.getElementById('btn-buscar-portada').disabled = true;
+
+    try {
+      const q   = encodeURIComponent(`intitle:${titulo}${autor ? ` inauthor:${autor}` : ''}`);
+      const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=1&fields=items/volumeInfo/imageLinks`);
+      const json = await res.json();
+      const thumb = json?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail
+        || json?.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail;
+
+      if (thumb) {
+        // Google Books devuelve http, forzamos https y mejor resolución
+        const url = thumb.replace('http://', 'https://').replace('zoom=1', 'zoom=2');
+        document.getElementById('portada').value = url;
+        mostrarPortada(url);
+        document.getElementById('estado-portada').textContent = '✓ Portada encontrada';
+      } else {
+        document.getElementById('estado-portada').textContent = 'No encontrada. Pega una URL manualmente.';
+      }
+    } catch {
+      document.getElementById('estado-portada').textContent = 'Error de red.';
+    }
+    document.getElementById('btn-buscar-portada').disabled = false;
+  }
+
+  function mostrarPortada(url) {
+    const pre = document.getElementById('preview-portada');
+    const img = document.getElementById('img-portada');
+    if (url) { img.src = url; pre.style.display = ''; }
+    else { pre.style.display = 'none'; }
+  }
+
+  document.getElementById('btn-buscar-portada').addEventListener('click', buscarPortada);
+  document.getElementById('portada').addEventListener('input', e => mostrarPortada(e.target.value));
+
+  // ── Tipo → mostrar/ocultar bloque portada ──
+  function actualizarBloquePortada() {
+    const tipo = document.querySelector('input[name="tipo"]:checked')?.value
+      || document.getElementById('tipo')?.value || 'libro';
+    document.getElementById('bloque-portada').style.display =
+      ['fragmento','cita','poema'].includes(tipo) ? '' : 'none';
+  }
+  document.querySelectorAll('input[name="tipo"], #tipo').forEach(el =>
+    el.addEventListener('change', actualizarBloquePortada)
+  );
+
+  // ── Preview imagen URL ──
+  function mostrarImagen(url) {
+    const pre = document.getElementById('preview-imagen');
+    const img = document.getElementById('img-entrada');
+    if (url) { img.src = url; pre.style.display = ''; }
+    else { pre.style.display = 'none'; }
+  }
+
+  document.getElementById('imagen').addEventListener('input', e => mostrarImagen(e.target.value));
+  document.getElementById('btn-quitar-imagen').addEventListener('click', () => {
+    document.getElementById('imagen').value = '';
+    mostrarImagen('');
+  });
+
+  // ── Subida de archivo ──
+  document.getElementById('imagen-file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const estado = document.getElementById('upload-estado');
+    estado.textContent = 'Subiendo…';
+
+    const form = new FormData();
+    form.append('imagen', file);
+    try {
+      const res  = await fetch(`${base}api/subir-imagen`, { method: 'POST', body: form });
+      const json = await res.json();
+      if (res.ok) {
+        document.getElementById('imagen').value = json.url;
+        mostrarImagen(json.url);
+        estado.textContent = '✓ Subida';
+      } else {
+        estado.textContent = `Error: ${json.error}`;
+      }
+    } catch {
+      estado.textContent = 'Error de red.';
+    }
+  });
+
+  // ── Preview vídeo ──
+  function parseVideo(url) {
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0`;
+    const vi = url.match(/vimeo\.com\/(\d+)/);
+    if (vi) return `https://player.vimeo.com/video/${vi[1]}`;
+    return null;
+  }
+
+  document.getElementById('video').addEventListener('input', e => {
+    const pre    = document.getElementById('preview-video');
+    const iframe = document.getElementById('iframe-video');
+    const embed  = parseVideo(e.target.value);
+    if (embed) { iframe.src = embed; pre.style.display = ''; }
+    else        { iframe.src = ''; pre.style.display = 'none'; }
+  });
+
+  // Inicializar previews si hay valores
+  if (portadaVal) mostrarPortada(portadaVal);
+  if (imagenVal)  mostrarImagen(imagenVal);
+  if (videoVal) {
+    const embed = parseVideo(videoVal);
+    if (embed) {
+      document.getElementById('iframe-video').src = embed;
+      document.getElementById('preview-video').style.display = '';
+    }
+  }
+</script>

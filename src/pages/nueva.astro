@@ -1,161 +1,218 @@
 ---
+export const prerender = false;
 import Layout from '../layouts/Layout.astro';
+import MediaFields from '../components/MediaFields.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Layout title="Nueva entrada · Edoze gauza">
-  <div class="cabecera">
-    <div class="label">NUEVA ENTRADA</div>
-  </div>
+  <header class="page-header">
+    <p class="page-eyebrow">NUEVA ENTRADA</p>
+    <h1 class="page-title">Añadir</h1>
+  </header>
 
-  <div class="modal">
+  <div class="form-card">
     <form id="form" novalidate>
       <div class="campo">
         <label>TIPO</label>
-        <select id="tipo" name="tipo">
-          <option value="libro">Libro</option>
-          <option value="poema">Poema</option>
-          <option value="canción">Canción</option>
-        </select>
+        <div class="tipo-radio" role="group" aria-label="Tipo de entrada">
+          <label class="radio-opt"><input type="radio" name="tipo" value="fragmento" checked /><span>Fragmento</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="cita" /><span>Cita</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="poema" /><span>Poema</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="canción" /><span>Canción</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="viñeta" /><span>Viñeta</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="post" /><span>Post</span></label>
+        </div>
       </div>
 
       <div class="campo">
         <label for="texto">TEXTO</label>
-        <textarea id="texto" name="texto" placeholder="Escribe o pega el texto aquí..."></textarea>
+        <textarea id="texto" name="texto" placeholder="Escribe o pega el texto aquí…" rows="6"></textarea>
       </div>
 
       <div class="campo">
-        <label for="autor">AUTOR / ARTISTA</label>
-        <input id="autor" type="text" placeholder="Nombre del autor" />
+        <label for="titulo">TÍTULO <span class="opc">(opcional)</span></label>
+        <input id="titulo" type="text" placeholder="Título de la entrada" />
       </div>
 
-      <div class="fila">
+      <div class="fila-2">
         <div class="campo">
-          <label for="titulo" id="label-titulo">OBRA</label>
-          <input id="titulo" type="text" placeholder="Título" />
+          <label for="autor">AUTOR / ARTISTA</label>
+          <input id="autor" type="text" placeholder="Nombre completo" />
         </div>
+        <div class="campo">
+          <label for="obra" id="label-obra">OBRA <span class="opc">(opcional)</span></label>
+          <input id="obra" type="text" placeholder="Libro, álbum, poemario…" />
+        </div>
+      </div>
+
+      <div class="fila-2">
         <div class="campo" id="campo-pagina">
-          <label for="pagina">PÁGINA</label>
+          <label for="pagina">PÁGINA <span class="opc">(opcional)</span></label>
           <input id="pagina" type="number" min="1" placeholder="42" />
         </div>
+        <div class="campo">
+          <label for="etiquetas">ETIQUETAS <span class="opc">(separadas por coma)</span></label>
+          <input id="etiquetas" type="text" placeholder="amor, tiempo…" />
+        </div>
       </div>
 
-      <div class="campo">
-        <label for="etiquetas">ETIQUETAS <span class="opc">(separadas por coma)</span></label>
-        <input id="etiquetas" type="text" placeholder="amor, melancolía, tiempo" />
+      <MediaFields />
+
+      <div class="form-footer">
+        <button type="submit" id="btn-guardar" class="btn-primary">Guardar entrada</button>
+        <a href={base} class="btn-ghost">Cancelar</a>
       </div>
 
-      <div class="acciones">
-        <button type="submit" id="btn-guardar">Guardar entrada</button>
-      </div>
-
-      <div id="mensaje" class="mensaje" style="display:none"></div>
+      <div id="mensaje" class="mensaje" hidden></div>
     </form>
   </div>
 
-  <div id="preview" class="preview" style="display:none">
-    <div class="preview-header">
+  <div id="preview" class="preview-card" hidden>
+    <div class="preview-head">
       <span>VISTA PREVIA</span>
-      <span id="preview-nombre" class="preview-nombre"></span>
+      <span id="preview-nombre" class="preview-archivo"></span>
     </div>
     <pre id="preview-contenido"></pre>
   </div>
 </Layout>
 
 <style>
-  .cabecera { margin-bottom: 2rem; }
-  .label { font-size: 10px; letter-spacing: 0.2em; color: var(--faint); }
+  .page-header   { margin-bottom: var(--sp-8); }
+  .page-eyebrow  { font-size: var(--text-xs); letter-spacing: 0.18em; color: var(--faint); margin-bottom: var(--sp-2); }
+  .page-title    { font-family: 'EB Garamond', serif; font-size: var(--text-lg); font-weight: 400; }
 
-  .modal {
+  .form-card {
     background: var(--surface);
-    border: 0.5px solid var(--border2);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 2rem;
-    max-width: 560px;
+    padding: var(--sp-8);
+    max-width: 600px;
+    box-shadow: var(--shadow-sm);
   }
 
-  form { display: flex; flex-direction: column; gap: 1.1rem; }
+  form { display: flex; flex-direction: column; gap: var(--sp-5); }
 
-  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  @media (max-width: 480px) { .fila { grid-template-columns: 1fr; } }
+  .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  @media (max-width: 520px) { .fila-2 { grid-template-columns: 1fr; } }
 
-  .campo { display: flex; flex-direction: column; gap: 4px; }
+  .campo { display: flex; flex-direction: column; gap: var(--sp-2); }
 
   label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
     color: var(--faint);
   }
-  .opc { letter-spacing: 0.05em; font-size: 9px; }
+  .opc { letter-spacing: 0.04em; font-size: 11px; }
 
-  input, textarea, select {
+  input[type="text"], input[type="number"], textarea, select {
     font-family: 'DM Mono', monospace;
-    font-size: 13px;
+    font-size: var(--text-sm);
     background: var(--bg2);
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius);
-    padding: 8px 10px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-md);
+    padding: var(--sp-2) var(--sp-3);
     color: var(--text);
     outline: none;
     width: 100%;
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
-  input:focus, textarea:focus, select:focus { border-color: var(--text); }
-  input.error, textarea.error { border-color: #c0392b; }
+  input:focus, textarea:focus {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 18%, transparent);
+  }
+  input.error, textarea.error { border-color: var(--error); }
 
-  textarea { height: 110px; resize: vertical; font-family: 'EB Garamond', serif; font-size: 15px;  }
+  textarea {
+    resize: vertical;
+    font-family: 'EB Garamond', serif;
+    font-size: var(--text-base);
+    line-height: 1.7;
+    min-height: 120px;
+  }
 
-  .acciones { margin-top: 0.5rem; }
+  /* Tipo radio buttons */
+  .tipo-radio { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
 
-  button[type="submit"] {
-    padding: 9px 20px;
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+  .radio-opt input { accent-color: var(--accent); width: auto; cursor: pointer; }
+  .radio-opt:has(input:checked) { color: var(--text); }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding-top: var(--sp-2);
+  }
+
+  .btn-primary {
+    padding: var(--sp-3) var(--sp-6);
     background: var(--text);
     color: var(--surface);
     border: none;
-    border-radius: var(--radius);
+    border-radius: var(--radius-md);
     font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
     cursor: pointer;
-    transition: opacity 0.15s;
+    transition: opacity var(--dur-fast) var(--ease);
   }
-  button[type="submit"]:hover { opacity: 0.75; }
-  button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary:hover   { opacity: 0.78; }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--faint);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease);
+  }
+  .btn-ghost:hover { color: var(--text); }
 
   .mensaje {
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius);
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
   }
-  .mensaje.ok  { background: #eafaf1; color: #1e8449; border: 0.5px solid #a9dfbf; }
-  .mensaje.err { background: #fdf2f0; color: #c0392b; border: 0.5px solid #f1948a; }
+  .mensaje.ok  { background: #edfaf4; color: #166534; border: 1px solid #86efac; }
+  .mensaje.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
 
-  .preview {
-    margin-top: 2rem;
-    max-width: 560px;
-    border: 0.5px solid var(--border2);
+  /* Preview */
+  .preview-card {
+    margin-top: var(--sp-6);
+    max-width: 600px;
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
   }
-  .preview-header {
+  .preview-head {
     display: flex;
     justify-content: space-between;
-    padding: 0.5rem 1rem;
+    padding: var(--sp-2) var(--sp-4);
     background: var(--bg2);
-    border-bottom: 0.5px solid var(--border);
-    font-size: 9px;
-    letter-spacing: 0.18em;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
     color: var(--faint);
   }
-  .preview-nombre {  }
+  .preview-archivo { color: var(--muted); }
   pre {
-    padding: 1rem;
-    background: var(--surface);
-    font-size: 12px;
-    line-height: 1.6;
-    overflow-x: auto;
-    margin: 0;
+    padding: var(--sp-4);
     font-family: 'DM Mono', monospace;
+    font-size: var(--text-xs);
+    line-height: 1.7;
+    background: var(--surface);
     color: var(--muted);
+    overflow-x: auto;
   }
 </style>
 
@@ -164,64 +221,73 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   }
   function nombreArchivo(autor, titulo) {
-    const apellido = autor.trim().split(' ').pop() ?? autor;
-    const palabra  = titulo.trim().split(' ').find(p => p.length > 3) ?? titulo.split(' ')[0];
-    return `${slugify(apellido)}-${slugify(palabra)}.md`;
+    const ap  = (autor.trim().split(' ').pop() ?? autor).slice(0,20);
+    const pal = (titulo.trim().split(' ').find(p => p.length > 3) ?? titulo.split(' ')[0]).slice(0,20);
+    return `${slugify(ap)}-${slugify(pal)}.md`;
   }
   function leer() {
+    const v = id => document.getElementById(id)?.value?.trim() || undefined;
     return {
-      tipo:      document.getElementById('tipo').value,
-      titulo:    document.getElementById('titulo').value.trim(),
+      tipo:      document.querySelector('input[name="tipo"]:checked').value,
+      titulo:    v('titulo'),
+      obra:      v('obra'),
       autor:     document.getElementById('autor').value.trim(),
       pagina:    document.getElementById('pagina').value.trim(),
       etiquetas: document.getElementById('etiquetas').value.trim()
-        .split(',').map(e=>e.trim().toLowerCase()).filter(Boolean),
+        .split(',').map(e => e.trim().toLowerCase()).filter(Boolean),
+      portada:   v('portada'),
+      imagen:    v('imagen'),
+      video:     v('video'),
       texto:     document.getElementById('texto').value.trim(),
     };
   }
   function generar(d) {
     const hoy   = new Date().toISOString().split('T')[0];
-    const pag   = d.tipo === 'libro' && d.pagina && !isNaN(+d.pagina) ? `\npagina: ${+d.pagina}` : '';
-    const etqs  = d.etiquetas.length ? `\netiquetas: [${d.etiquetas.map(e=>`"${e}"`).join(', ')}]` : '';
-    return `---\ntipo: ${d.tipo}\nlibro: "${d.titulo}"\nautor: "${d.autor}"${pag}${etqs}\nfecha: ${hoy}\n---\n\n${d.texto}\n`;
+    const tit   = d.titulo ? `\ntitulo: "${d.titulo}"` : '';
+    const libro = d.obra   ? `\nlibro: "${d.obra}"` : '';
+    const pag   = d.tipo === 'fragmento' && d.pagina && !isNaN(+d.pagina) ? `\npagina: ${+d.pagina}` : '';
+    const etqs  = d.etiquetas.length ? `\netiquetas: [${d.etiquetas.map(e => `"${e}"`).join(', ')}]` : '';
+    return `---\ntipo: ${d.tipo}${tit}${libro}\nautor: "${d.autor}"${pag}${etqs}\nfecha: ${hoy}\n---\n\n${d.texto}\n`;
   }
   function validar() {
     let ok = true;
-    for (const id of ['titulo','autor','texto']) {
+    ['autor','texto'].forEach(id => {
       const el = document.getElementById(id);
       if (!el.value.trim()) { el.classList.add('error'); ok = false; }
       else el.classList.remove('error');
-    }
+    });
     return ok;
   }
-  function mensaje(tipo, txt) {
+  function mostrarMsg(tipo, txt) {
     const el = document.getElementById('mensaje');
     el.className = `mensaje ${tipo}`;
     el.textContent = txt;
-    el.style.display = '';
+    el.hidden = false;
   }
 
-  // Tipo → label y visibilidad de página
-  const tipoSel    = document.getElementById('tipo');
-  const labelTit   = document.getElementById('label-titulo');
-  const campoPag   = document.getElementById('campo-pagina');
-  const labeles    = { libro:'OBRA', poema:'COLECCIÓN', 'canción':'ÁLBUM / CANCIÓN' };
-  tipoSel.addEventListener('change', () => {
-    labelTit.textContent = labeles[tipoSel.value] ?? 'OBRA';
-    campoPag.style.display = tipoSel.value === 'libro' ? '' : 'none';
-  });
+  // Tipo → label + visibilidad página
+  const radios   = document.querySelectorAll('input[name="tipo"]');
+  const campoPag = document.getElementById('campo-pagina');
+  const labelsObra = { 'canción': 'ÁLBUM / CANCIÓN' };
+  function actualizarTipo() {
+    const t = document.querySelector('input[name="tipo"]:checked').value;
+    document.getElementById('label-obra').firstChild.textContent = (labelsObra[t] ?? 'OBRA') + ' ';
+    campoPag.style.display = t === 'fragmento' ? '' : 'none';
+  }
+  radios.forEach(r => r.addEventListener('change', actualizarTipo));
+  actualizarTipo();
 
   // Preview en tiempo real
-  const preview  = document.getElementById('preview');
+  const preview = document.getElementById('preview');
   const preConts = document.getElementById('preview-contenido');
   const preNom   = document.getElementById('preview-nombre');
-  document.querySelectorAll('input, textarea, select').forEach(el => {
+  document.querySelectorAll('input, textarea').forEach(el => {
     el.addEventListener('input', () => {
       const d = leer();
-      if (!d.titulo && !d.autor && !d.texto) { preview.style.display = 'none'; return; }
+      if (!d.titulo && !d.autor && !d.texto) { preview.hidden = true; return; }
       preConts.textContent = generar(d);
       preNom.textContent   = nombreArchivo(d.autor || 'autor', d.titulo || 'titulo');
-      preview.style.display = '';
+      preview.hidden = false;
     });
   });
 
@@ -231,20 +297,21 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     if (!validar()) return;
     const btn = document.getElementById('btn-guardar');
     btn.disabled = true;
-    btn.textContent = 'Guardando...';
-    document.getElementById('mensaje').style.display = 'none';
+    btn.textContent = 'Guardando…';
+    document.getElementById('mensaje').hidden = true;
     try {
       const res  = await fetch(`${base}api/nueva-cita`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(leer()) });
       const json = await res.json();
       if (res.ok) {
-        mensaje('ok', `✓ Guardado como "${json.archivo}"`);
+        mostrarMsg('ok', `✓ Guardado como "${json.archivo}"`);
         document.getElementById('form').reset();
-        preview.style.display = 'none';
+        actualizarTipo();
+        preview.hidden = true;
       } else {
-        mensaje('err', `Error: ${json.error}`);
+        mostrarMsg('err', `Error: ${json.error}`);
       }
     } catch {
-      mensaje('err', 'No se pudo conectar. ¿Está el servidor activo?');
+      mostrarMsg('err', '¿Está activo el servidor local?');
     }
     btn.disabled = false;
     btn.textContent = 'Guardar entrada';

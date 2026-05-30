@@ -1,9 +1,9 @@
 ---
 tipo: poema
-libro: "Anoche"
-autor: "Desconocido"
-etiquetas: ["poesía", "vilariño idea"]
-fecha: 2024-02-16
+titulo: "ANOCHE"
+libro: "Desconocido"
+autor: "Idea Vilariño"
+fecha: 2026-05-30
 ---
 
 Anoche entre mis sueños
@@ -13,4 +13,3 @@ sereno y exquisito
 contigo que hace tanto
 hace tanto estás muerto.
 (21 de febrero de 1990)
-Idea Vilariño.

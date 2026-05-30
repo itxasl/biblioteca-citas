@@ -1,0 +1,28 @@
+---
+tipo: fragmento
+titulo: "El amante de las flores"
+autor: "Charles Bukowski"
+fecha: 2026-05-30
+---
+
+En las montañas de Valkeri
+entre los pavorreales que se pavonean
+encontré una flor
+tan grande como mi cabeza
+y cuando me estiré
+para olerla
+perdí el lóbulo de la oreja
+parte de la nariz
+un ojo
+y la mitad de la cajetilla
+de cigarrillos
+
+regresé
+al siguiente día
+con la intención de cortar
+aquella maldita cosa
+pero la encontré
+tan hermosa
+que mejor
+maté un
+pavo real.

@@ -1,7 +1,25 @@
 {
   "permissions": {
     "allow": [
-      "Bash(GITHUB_ACTIONS=true npm run build)"
+      "Bash(GITHUB_ACTIONS=true npm run build)",
+      "Bash(lsof -ti:4321 -ti:4322)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4321/biblioteca-citas/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4322/biblioteca-citas/)",
+      "Bash(kill 766706 766707)",
+      "Bash(grep -rl \"^tipo: libro$\" /home/itxaso/biblioteca-citas/src/content/citas/)",
+      "Bash(grep -rl \"^tipo: poema$\" /home/itxaso/biblioteca-citas/src/content/citas/)",
+      "Bash(xargs sed -i 's/^tipo: libro$/tipo: fragmento/')",
+      "Bash(xargs sed -i 's/^tipo: poema$/tipo: cita/')",
+      "Bash(grep -rl '^tipo: fragmento$' src/content/citas/)",
+      "Bash(echo \"Migrados: $\\(grep -rl '^tipo: fragmento$' src/content/citas/)",
+      "Bash(grep -rl \"^tipo: cita$\" /home/itxaso/biblioteca-citas/src/content/citas/)",
+      "Bash(xargs sed -i 's/^tipo: cita$/tipo: poema/')",
+      "Bash(grep -rl '^tipo: poema$' src/content/citas/)",
+      "Bash(echo \"Revertidos: $\\(grep -rl '^tipo: poema$' src/content/citas/)",
+      "Bash(npm install *)",
+      "Bash(curl -s http://localhost:4321/biblioteca-citas/ -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:4321/biblioteca-citas/)",
+      "Bash(grep -rl \"^tipo: libro$\\\\|^tipo: cita$\" /home/itxaso/biblioteca-citas/src/content/citas/)"
     ]
   }
 }

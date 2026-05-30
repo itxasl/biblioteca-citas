@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Cumbres Borrascosas"
 autor: "Emily Brontë"
 etiquetas: ["brontë emily", "martín gaite carmen"]

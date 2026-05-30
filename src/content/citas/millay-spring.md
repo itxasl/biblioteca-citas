@@ -1,9 +1,10 @@
 ---
 tipo: poema
+titulo: "Spring"
 libro: "Spring"
 autor: "Edna St. Vincent Millay"
 etiquetas: ["poesía", "st vincent milley edna"]
-fecha: 2026-01-29
+fecha: 2026-05-30
 ---
 
 To what purpose, April, do you return again?

@@ -1,5 +1,5 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Cosmos"
 autor: "Carl Sagan"
 pagina: 4

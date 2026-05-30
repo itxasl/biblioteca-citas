@@ -1,9 +1,9 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Mrs. Dalloway"
 autor: "Viginia Woolf"
-etiquetas: ["fragme", "woolf virginia"]
-fecha: 2026-01-13
+portada: "https://m.media-amazon.com/images/I/81y5tWACijL._SL1500_.jpg"
+fecha: 2026-05-30
 ---
 
 «It was awful, he cried, awful, awful!

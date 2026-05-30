@@ -1,9 +1,10 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Mapa de soledades"
 autor: "Juan Gómez Bárcena"
 etiquetas: ["gómez bárcena juan", "mccandless christopher", "quiroga horacio", "thoreau henry david"]
-fecha: 2026-01-06
+portada: "https://m.media-amazon.com/images/I/71DZH5gZPDL._AC_UF1000,1000_QL80_.jpg"
+fecha: 2026-05-30
 ---
 
 «Siempre he escuchado con escepticismo los testimonios de esos idealistas que, como Thorreau, como Christopher McCandless, como el propio Quiroga, reclaman una inmersión radical en la Naturaleza. Hablamos con admiración de la cabaña del bosque de Walden, pero casi nunca añadimos que esa cabaña fue edificada a solo veinte minutos de su casa; que apenas pasó en ella dos años y que muchos días regresaba caminando al pueblo para compartir conversaciones y vasos de cerveza. Thoreau, el  ermitaño. Nos sorprende la valentía de McCandless de emprender un camino hacia rutas salvajes e internarse en lo más profundo de Alaska, hasta el extremo de  encontrar la muerte; pero no he visto a nadie preguntarse por qué, de todos los lugares remotos donde pudo levantar su campamento, escogió el único que no tenía nada de natural: un antiguo autobuś escolar abandonado entre los árboles. MacCandless, el amigo de la naturaleza. Los estilitas decían buscar la soledad y  la invisibilidad en el desierto, pero lo hacían desde lo alto de enormes pilares, donde de hecho era casi imposible no verlos; algunos, como Simeón el Estilita, incluso consintieron bajar de su columna solo para subir a columnas más altas todavía. Simeón, el humilde. Quiroga nunca habitó realmente la selva, sino más bien los arrabales de un pueblo que miraba tímidamente hacia esa selva en la que había jurado perderse. Nadie o casi nadie está preparado para renunciar a todo vínculo con lo humano: su exilio definitivo es  casi siempre poco más que un gesto. Los auténticos ermitaños, aquellos que verdaderamente anhelan la soledad absoluta, pueden reconocerse por este signo: un día dejamos de verlos y jamás volvemos a saber de ellos. Nunca ceden a la tentación de regresar para contarnos lo que han visto».

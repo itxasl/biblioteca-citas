@@ -1,12 +1,11 @@
 ---
-tipo: libro
-libro: "Lejos un trino"
-autor: "Desconocido"
-etiquetas: ["borges jorge luis", "haiku"]
-fecha: 2024-02-16
+tipo: poema
+libro: "-"
+autor: "Jorge Luis Borges."
+etiquetas: ["haiku"]
+fecha: 2026-05-30
 ---
 
 Lejos un trino.
 El ruiseñor no sabe
 que te consuela.
-Jorge Luis Borges.

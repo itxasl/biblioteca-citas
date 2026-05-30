@@ -1,9 +1,10 @@
 ---
 tipo: canción
-libro: "Senza Un Perché"
-autor: "Desconocido"
-etiquetas: ["letrak", "lyrics", "música", "nada"]
-fecha: 2024-03-15
+libro: "Tutto l'amore che mi manca"
+autor: "Nada"
+etiquetas: ["lyrics", "música"]
+video: "https://www.youtube.com/watch?v=_LETPYGCpQ8"
+fecha: 2026-05-30
 ---
 
 Lei non parla mai

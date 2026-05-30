@@ -1,9 +1,10 @@
 ---
-tipo: libro
-libro: "Palurdeces"
+tipo: fragmento
+libro: "Léxico familiar"
 autor: "Natalia Ginzburg"
 etiquetas: ["ginzburg natalia", "principios"]
-fecha: 2025-12-06
+portada: "https://m.media-amazon.com/images/I/41RjRbD9CVL._SY445_SX342_ML2_.jpg"
+fecha: 2026-05-30
 ---
 
 «Cuando yo era pequeña y vivía en casa de mis padres, si mis hermanos o yo volcábamos un vaso encima del mantel o se nos caía un cuchillo, mi padre tronaba: «¡No hagáis groserías!»

@@ -1,9 +1,10 @@
 ---
-tipo: libro
+tipo: fragmento
 libro: "Cumbres Borrascosas"
 autor: "Emily Brontë"
 etiquetas: ["brontë emily", "martín gaite carmen"]
-fecha: 2026-03-01
+portada: "https://m.media-amazon.com/images/I/71TNxjcm8cL._SL1043_.jpg"
+fecha: 2026-05-30
 ---
 
 «-¿Y por qué le quiere usted, señorita Cathy?
