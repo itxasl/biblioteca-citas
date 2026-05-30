@@ -43,6 +43,7 @@ const color = dotColor[tipo] ?? '#9e9890';
     </a>
     <span class="sep">·</span>
     <a class="libro-link" href={`${base}libro/${slugLibro(libro)}`}>{libro}{pagina ? `, p.${pagina}` : ''}</a>
+    <a class="editar-link" href={`${base}editar/${slug}`} title="Editar">✎</a>
   </div>
 </article>
 
@@ -112,4 +113,16 @@ const color = dotColor[tipo] ?? '#9e9890';
   .sep { color: var(--faint); }
   .libro-link { color: var(--muted); text-decoration: none; }
   .libro-link:hover { color: var(--text); }
+
+  .editar-link {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--border2);
+    text-decoration: none;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+  }
+  .entrada:hover .editar-link { opacity: 1; }
+  .editar-link:hover { color: var(--text); }
 </style>

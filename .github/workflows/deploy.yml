@@ -19,12 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
       - run: npm ci
+
+      # Las páginas de edición/API solo funcionan en local (escriben en disco).
+      # Se eliminan antes del build estático para GitHub Pages.
+      - name: Eliminar rutas de servidor (solo local)
+        run: |
+          rm -rf src/pages/api
+          rm -rf src/pages/editar
+
       - run: npm run build
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

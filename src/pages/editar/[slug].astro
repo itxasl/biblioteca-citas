@@ -1,0 +1,242 @@
+---
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import * as fs from 'fs';
+import * as path from 'path';
+import { fileURLToPath } from 'url';
+
+const citasDir = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..', '..', 'src', 'content', 'citas'
+);
+
+const { slug } = Astro.params;
+const ruta = path.join(citasDir, `${slug}.md`);
+
+if (!fs.existsSync(ruta)) {
+  return Astro.redirect('/');
+}
+
+const raw = fs.readFileSync(ruta, 'utf-8');
+
+// Parsea el frontmatter
+function getFM(key: string) {
+  const m = raw.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
+  return m ? m[1].replace(/^["']|["']$/g, '').trim() : '';
+}
+function getArray(key: string) {
+  const m = raw.match(new RegExp(`^${key}:\\s*\\[(.*)\\]`, 'm'));
+  if (!m) return [];
+  return m[1].split(',').map(s => s.replace(/^["'\s]+|["'\s]+$/g,'').trim()).filter(Boolean);
+}
+
+const tipo      = getFM('tipo') || 'libro';
+const libro     = getFM('libro');
+const autor     = getFM('autor');
+const pagina    = getFM('pagina');
+const etiquetas = getArray('etiquetas');
+
+// Texto: lo que hay tras el segundo '---'
+const partes    = raw.split(/^---$/m);
+const texto     = (partes[2] ?? '').trim();
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Layout title={`Editar · ${libro}`}>
+  <div class="cabecera">
+    <div class="label">EDITAR ENTRADA</div>
+    <div class="nombre-archivo">{slug}.md</div>
+  </div>
+
+  <div class="modal">
+    <form id="form" novalidate>
+      <input type="hidden" id="slug" value={slug} />
+
+      <div class="campo">
+        <label>TIPO</label>
+        <select id="tipo" name="tipo">
+          <option value="libro"   selected={tipo === 'libro'}>Libro</option>
+          <option value="poema"   selected={tipo === 'poema'}>Poema</option>
+          <option value="canción" selected={tipo === 'canción'}>Canción</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="texto">TEXTO</label>
+        <textarea id="texto" name="texto">{texto}</textarea>
+      </div>
+
+      <div class="campo">
+        <label for="autor">AUTOR / ARTISTA</label>
+        <input id="autor" type="text" value={autor} />
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="titulo" id="label-titulo">{tipo === 'poema' ? 'COLECCIÓN' : tipo === 'canción' ? 'ÁLBUM / CANCIÓN' : 'OBRA'}</label>
+          <input id="titulo" type="text" value={libro} />
+        </div>
+        <div class="campo" id="campo-pagina" style={tipo !== 'libro' ? 'display:none' : ''}>
+          <label for="pagina">PÁGINA</label>
+          <input id="pagina" type="number" min="1" value={pagina} />
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="etiquetas">ETIQUETAS <span class="opc">(separadas por coma)</span></label>
+        <input id="etiquetas" type="text" value={etiquetas.join(', ')} />
+      </div>
+
+      <div class="acciones">
+        <button type="submit" id="btn-guardar">Guardar cambios</button>
+        <a href={base} class="btn-cancelar">Cancelar</a>
+      </div>
+
+      <div id="mensaje" class="mensaje" style="display:none"></div>
+    </form>
+  </div>
+</Layout>
+
+<style>
+  .cabecera { margin-bottom: 2rem; display: flex; align-items: baseline; gap: 1rem; }
+  .label { font-size: 10px; letter-spacing: 0.2em; color: var(--faint); }
+  .nombre-archivo { font-size: 11px; color: var(--muted); }
+
+  .modal {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 560px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 480px) { .fila { grid-template-columns: 1fr; } }
+
+  .campo { display: flex; flex-direction: column; gap: 4px; }
+
+  label { font-size: 10px; letter-spacing: 0.15em; color: var(--faint); }
+  .opc  { letter-spacing: 0.05em; font-size: 9px; }
+
+  input, textarea, select {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    color: var(--text);
+    outline: none;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--text); }
+  input.error, textarea.error { border-color: #c0392b; }
+  textarea { height: 140px; resize: vertical; font-family: 'EB Garamond', serif; font-size: 15px; }
+
+  .acciones { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+
+  button[type="submit"] {
+    padding: 9px 20px;
+    background: var(--text);
+    color: var(--surface);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  button[type="submit"]:hover { opacity: 0.75; }
+  button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-cancelar {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .btn-cancelar:hover { color: var(--text); }
+
+  .mensaje {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .mensaje.ok  { background: #eafaf1; color: #1e8449; border: 0.5px solid #a9dfbf; }
+  .mensaje.err { background: #fdf2f0; color: #c0392b; border: 0.5px solid #f1948a; }
+</style>
+
+<script define:vars={{ base }}>
+  function validar() {
+    let ok = true;
+    for (const id of ['titulo', 'autor', 'texto']) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) { el.classList.add('error'); ok = false; }
+      else el.classList.remove('error');
+    }
+    return ok;
+  }
+
+  function mostrarMensaje(tipo, txt) {
+    const el = document.getElementById('mensaje');
+    el.className = `mensaje ${tipo}`;
+    el.textContent = txt;
+    el.style.display = '';
+  }
+
+  // Tipo → label y visibilidad de página
+  const tipoSel  = document.getElementById('tipo');
+  const labelTit = document.getElementById('label-titulo');
+  const campoPag = document.getElementById('campo-pagina');
+  const labeles  = { libro: 'OBRA', poema: 'COLECCIÓN', 'canción': 'ÁLBUM / CANCIÓN' };
+  tipoSel.addEventListener('change', () => {
+    labelTit.textContent = labeles[tipoSel.value] ?? 'OBRA';
+    campoPag.style.display = tipoSel.value === 'libro' ? '' : 'none';
+  });
+
+  document.getElementById('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validar()) return;
+
+    const btn = document.getElementById('btn-guardar');
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+    document.getElementById('mensaje').style.display = 'none';
+
+    const etiquetasRaw = document.getElementById('etiquetas').value.trim();
+    const payload = {
+      slug:      document.getElementById('slug').value,
+      tipo:      document.getElementById('tipo').value,
+      titulo:    document.getElementById('titulo').value.trim(),
+      autor:     document.getElementById('autor').value.trim(),
+      pagina:    document.getElementById('pagina').value.trim(),
+      etiquetas: etiquetasRaw.split(',').map(e => e.trim().toLowerCase()).filter(Boolean),
+      texto:     document.getElementById('texto').value.trim(),
+    };
+
+    try {
+      const res  = await fetch(`${base}api/editar-cita`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        mostrarMensaje('ok', '✓ Cambios guardados');
+        setTimeout(() => { window.location.href = base; }, 800);
+      } else {
+        mostrarMensaje('err', `Error: ${json.error}`);
+      }
+    } catch {
+      mostrarMensaje('err', 'No se pudo conectar con el servidor.');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Guardar cambios';
+  });
+</script>
