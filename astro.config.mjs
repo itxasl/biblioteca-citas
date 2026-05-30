@@ -4,7 +4,7 @@ import node from '@astrojs/node';
 const isCI = process.env.GITHUB_ACTIONS === 'true';
 
 // ⚠️  Cambia TU_USUARIO por tu nombre de usuario de GitHub
-const GITHUB_USER = 'TU_USUARIO';
+const GITHUB_USER = 'itxasl';
 
 export default defineConfig({
   site: `https://${GITHUB_USER}.github.io`,
