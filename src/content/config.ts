@@ -3,7 +3,7 @@ import { defineCollection, z } from 'astro:content';
 const citas = defineCollection({
   type: 'content',
   schema: z.object({
-    tipo:     z.enum(['fragmento', 'cita', 'poema', 'canción', 'viñeta', 'post']).default('fragmento'),
+    tipo:     z.enum(['fragmento', 'cita', 'poema', 'canción', 'viñeta', 'post', 'película', 'serie']).default('fragmento'),
     titulo:   z.string().optional(),
     libro:    z.string().optional(),
     autor:    z.string(),

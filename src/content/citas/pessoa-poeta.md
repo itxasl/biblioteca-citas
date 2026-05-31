@@ -1,0 +1,21 @@
+---
+tipo: poema
+titulo: "El poeta es un fingidor"
+autor: "Fernando Pessoa"
+fecha: 2026-05-31
+---
+
+El poeta es un fingidor.
+Finge tan completamente
+Que hasta finge que es dolor
+El dolor que de veras siente.
+
+Y quienes leen lo que escribe,
+Sienten, en el dolor leído,
+No los dos que el poeta vive
+Sino aquél que no han tenido.
+
+Y así va por su camino,
+Distrayendo a la razón,
+Ese tren sin real destino
+Que se llama corazón.

@@ -64,6 +64,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <label class="radio-opt"><input type="radio" name="tipo" value="canción"   checked={tipo==='canción'} /><span>Canción</span></label>
           <label class="radio-opt"><input type="radio" name="tipo" value="viñeta"    checked={tipo==='viñeta'} /><span>Viñeta</span></label>
           <label class="radio-opt"><input type="radio" name="tipo" value="post"      checked={tipo==='post'} /><span>Post</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="película"  checked={tipo==='película'} /><span>Película</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="serie"     checked={tipo==='serie'} /><span>Serie</span></label>
         </div>
       </div>
 
@@ -83,7 +85,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <input id="autor" type="text" value={autor} />
         </div>
         <div class="campo">
-          <label for="obra" id="label-obra">{tipo==='canción'?'ÁLBUM':'OBRA'} <span class="opc">(opcional)</span></label>
+          <label for="obra" id="label-obra">{tipo==='canción'?'ÁLBUM':tipo==='película'?'PELÍCULA':tipo==='serie'?'SERIE':'OBRA'} <span class="opc">(opcional)</span></label>
           <input id="obra" type="text" value={libro} placeholder="Libro, álbum, poemario…" />
         </div>
       </div>
@@ -194,7 +196,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const radios   = document.querySelectorAll('input[name="tipo"]');
 
   const campoPag = document.getElementById('campo-pagina');
-  const labelsObra = { 'canción': 'ÁLBUM / CANCIÓN' };
+  const labelsObra = { 'canción': 'ÁLBUM / CANCIÓN', 'película': 'PELÍCULA', 'serie': 'SERIE' };
   radios.forEach(r => r.addEventListener('change', () => {
     const t = document.querySelector('input[name="tipo"]:checked').value;
     document.getElementById('label-obra').firstChild.textContent = (labelsObra[t] ?? 'OBRA') + ' ';

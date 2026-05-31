@@ -1,9 +1,9 @@
 ---
 tipo: poema
 libro: "-"
-autor: "Jorge Luis Borges."
+autor: "Jorge Luis Borges"
 etiquetas: ["haiku"]
-fecha: 2026-05-30
+fecha: 2026-05-31
 ---
 
 Lejos un trino.

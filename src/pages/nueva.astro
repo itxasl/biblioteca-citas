@@ -21,6 +21,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <label class="radio-opt"><input type="radio" name="tipo" value="canción" /><span>Canción</span></label>
           <label class="radio-opt"><input type="radio" name="tipo" value="viñeta" /><span>Viñeta</span></label>
           <label class="radio-opt"><input type="radio" name="tipo" value="post" /><span>Post</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="película" /><span>Película</span></label>
+          <label class="radio-opt"><input type="radio" name="tipo" value="serie" /><span>Serie</span></label>
         </div>
       </div>
 
@@ -268,7 +270,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   // Tipo → label + visibilidad página
   const radios   = document.querySelectorAll('input[name="tipo"]');
   const campoPag = document.getElementById('campo-pagina');
-  const labelsObra = { 'canción': 'ÁLBUM / CANCIÓN' };
+  const labelsObra = { 'canción': 'ÁLBUM / CANCIÓN', 'película': 'PELÍCULA', 'serie': 'SERIE' };
   function actualizarTipo() {
     const t = document.querySelector('input[name="tipo"]:checked').value;
     document.getElementById('label-obra').firstChild.textContent = (labelsObra[t] ?? 'OBRA') + ' ';
